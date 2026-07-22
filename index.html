@@ -1,170 +1,611 @@
 <!DOCTYPE html>
-<html lang="en-us">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
-    <meta http-equiv="Content-Security-Policy" content="script-src 'none'">
-    <meta itemprop="name" content="/yavuzyagis.dev" />
-    <meta itemprop="description" content="" />
-    <meta property="og:title" content="/yavuzyagis.dev" />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://yavuzyagis.dev/" />
-    <link rel="icon" type="image/x-icon" href="/yavuz.ico" />
-    <link rel="mask-icon" href="/safari-pinned-tab.svg" color="" />
-    <link rel="shortcut icon" href="/yavuz.ico" />
-	<meta
-	itemprop="description"
-	content="FullStack Security both in social sciences and in the world of
-binaries I like to work on network security, cryptography, OS and binary exploitation.. Coding in Go,
-Rust, JS, and Python."
-  />
-  <meta itemprop="datePublished" content="2006-04-17T12:28:11&#43;00:00" />
-  <meta itemprop="keywords" content="" />
-  <meta property="og:title" content="About" />
-  <meta
-	property="og:description"
-	content="FullStack Security both in social sciences and in the world of
-binaries I like network security, cryptography, binary exploitation.. Coding in Go,
-Rust, JS, and Python."
-  />
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mehmet Yavuz Yağış — Sovereignty as Gap Management</title>
+<meta name="description" content="Mehmet Yavuz Yağış — political scientist and humanitarian practitioner. Sovereignty as the management of the auctoritas–potestas gap.">
+<meta name="author" content="Mehmet Yavuz Yağış">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#F7F4EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E131E" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://myavuzyagis.com/">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="./site.webmanifest">
+<meta property="og:site_name" content="Mehmet Yavuz Yağış">
+<meta property="og:title" content="Mehmet Yavuz Yağış — Sovereignty as Gap Management">
+<meta property="og:description" content="Sovereignty as the management of the auctoritas–potestas gap, across state and insurgent orders.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:url" content="https://myavuzyagis.com/">
+<meta property="og:image" content="https://myavuzyagis.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mehmet Yavuz Yağış — Sovereignty as Gap Management">
+<meta name="twitter:description" content="Political scientist and humanitarian practitioner working on sovereignty, state authority, and insurgent governance.">
+<meta name="twitter:image" content="https://myavuzyagis.com/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Spectral:ital,wght@0,300;0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+  :root{
+    --bg:#F7F4EC; --bg-2:#FCFAF4; --panel:#FFFFFF; --panel-2:#FBF8F1;
+    --text:#191C24; --text-2:#3A4150; --muted:#6A7382;
+    --line:#E7E0D0; --line-2:#D8D0BC;
+    --blue:#274A79; --blue-2:#325C93; --blue-soft:rgba(39,74,121,.09);
+    --red:#A5384A; --red-soft:rgba(165,56,74,.10);
+    --ivory:#F7F4EC;
+    --shadow:0 1px 2px rgba(25,28,36,.04),0 8px 30px rgba(25,28,36,.06);
+    --grain:.035;
+  }
+  html[data-theme="dark"]{
+    --bg:#0E131E; --bg-2:#121826; --panel:#161D2C; --panel-2:#131A28;
+    --text:#EBE7DB; --text-2:#C4C8D2; --muted:#8B94A5;
+    --line:#232C3D; --line-2:#2E3849;
+    --blue:#7FA3D6; --blue-2:#93B3E0; --blue-soft:rgba(127,163,214,.12);
+    --red:#DC8894; --red-soft:rgba(220,136,148,.12);
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 12px 40px rgba(0,0,0,.35);
+    --grain:.05;
+  }
 
-    <title>#_YavuzYagis</title>
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  html{color-scheme:light dark;}
+  body{
+    margin:0;background:var(--bg);color:var(--text);
+    font-family:"Spectral",Georgia,serif;font-weight:400;line-height:1.62;font-size:18px;
+    -webkit-font-smoothing:antialiased;
+    transition:background .5s ease,color .5s ease;
+    overflow-x:hidden;
+  }
+  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace;}
+  a{color:inherit;text-decoration:none;}
+  :where(a,button):focus-visible{outline:2px solid var(--red);outline-offset:4px;border-radius:6px;}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 32px;}
+  .narrow{max-width:720px;}
 
+  /* grain overlay */
+  .grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:var(--grain);mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+  html[data-theme="dark"] .grain{mix-blend-mode:overlay;}
 
-    <link rel="stylesheet" href="style3.css">
+  /* progress bar */
+  .progress{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--blue),var(--red));z-index:60;transition:width .1s linear;}
 
-    <link rel="stylesheet" href="/style.css" />
-    <link
-      href="https://fonts.googleapis.com/css?family=Open+Sans|Unica+One&display=swap"
-      rel="stylesheet"
-    />
-  </head>
+  /* nav */
+  header.bar{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px) saturate(1.1);border-bottom:1px solid var(--line);}
+  .bar-in{max-width:1080px;margin:0 auto;padding:15px 32px;display:flex;align-items:center;justify-content:space-between;gap:18px;}
+  .brand{font-family:"EB Garamond",serif;font-weight:600;font-size:20px;letter-spacing:.01em;display:flex;align-items:center;gap:9px;}
+  .brand .dot{width:8px;height:8px;border-radius:50%;background:var(--red);display:inline-block;box-shadow:0 0 0 3px var(--red-soft);}
+  nav.links{display:flex;align-items:center;gap:26px;font-family:"IBM Plex Mono",monospace;font-size:12.5px;letter-spacing:.02em;text-transform:lowercase;}
+  nav.links a{color:var(--muted);position:relative;padding:3px 0;transition:color .2s;}
+  nav.links a::after{content:"";position:absolute;left:0;right:100%;bottom:-2px;height:1.5px;background:var(--blue);transition:right .25s ease;}
+  nav.links a:hover,nav.links a.active{color:var(--text);}
+  nav.links a:hover::after,nav.links a.active::after{right:0;}
+  .ctrls{display:flex;align-items:center;gap:10px;}
+  .toggle,.langtog button{font-family:"IBM Plex Mono",monospace;font-size:12px;background:transparent;border:1px solid var(--line-2);color:var(--muted);border-radius:6px;cursor:pointer;transition:all .2s;}
+  .toggle{width:36px;height:32px;display:inline-flex;align-items:center;justify-content:center;padding:0;}
+  .toggle:hover{border-color:var(--blue);color:var(--blue);}
+  .langtog{display:inline-flex;border:1px solid var(--line-2);border-radius:6px;overflow:hidden;}
+  .langtog button{border:none;border-radius:0;padding:6px 9px;}
+  .langtog button.on{background:var(--blue);color:#fff;}
+  html[data-theme="dark"] .langtog button.on{color:#0E131E;}
 
-  <body id="page">
-    <div id="spotlight" class="animated fadeIn">
-      <div id="home-center">
-        <h1 id="home-title">#_yavuzyagis.dev</h1>
-        <p id="home-subtitle">
-          <span>
-            <br />
-          </span>
-          FullStack Security both in social sciences and in the world of
-          "binaries"
-        </p>
-        <div id="home-social">
-          <a
-            href="https://github.com/MYavuzYAGIS"
-            target="_blank"
-            rel="noopener me"
-            title="Github"
-            ><svg
-              xmlns="http://www.w3.org/2000/svg"
-              class="feather"
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path
-                d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"
-              ></path></svg></a
-          ><a
-            href="https://www.linkedin.com/in/myavuzyagis/"
-            target="_blank"
-            rel="noopener me"
-            title="Linkedin"
-            ><svg
-              xmlns="http://www.w3.org/2000/svg"
-              class="feather"
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path
-                d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"
-              ></path>
-              <rect x="2" y="9" width="4" height="12"></rect>
-              <circle cx="4" cy="4" r="2"></circle></svg></a
-          ><a
-            href="https://stackoverflow.com/users/12932688/m-yavuz-ya%c4%9ei%c5%9e"
-            target="_blank"
-            rel="noopener me"
-            title="Stackoverflow"
-            ><svg
-              xmlns="http://www.w3.org/2000/svg"
-              class="feather"
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path
-                d="M2.913 16.041v6.848h17.599v-6.848M7.16 18.696h8.925M7.65 13.937l8.675 1.8M9.214 9.124l8.058 3.758M12.086 4.65l6.849 5.66M15.774 1.111l5.313 7.162"
-              /></svg
-          ></a>
-          <a
-            href="https://www.credly.com/users/myyagis/badges"
-            target="_blank"
-            rel="noopener me"
-            title="Credly"
-            ><svg style="height: 48; width: 48; color: rgb(0, 0, 255);" role="img" viewBox="0 -3 24 16" xmlns="http://www.w3.org/2000/svg"><title>Credly</title><path d="M23.8 13.154a.299.299 0 0 0-.101-.024.407.407 0 0 0-.202.048c-.06.028-.092.08-.127.136-.087.128-.15.268-.226.4-.107.187-.246.351-.38.515-.135.156-.286.291-.424.44-.028.027-.072.043-.107.027-.028-.016-.036-.056-.032-.088.04-.38.075-.763.123-1.138.02-.172.043-.336.063-.512.028-.247.056-.487.087-.735l.234-1.824c.02-.128.032-.372-.135-.52a.446.446 0 0 0-.233-.116.46.46 0 0 0-.254.06c-.226.16-.297.504-.365.76-.142.603-.178 1.241-.471 1.804a1.772 1.772 0 0 1-.202.316.668.668 0 0 1-.186.18.332.332 0 0 1-.246.051.365.365 0 0 1-.238-.207.871.87 0 0 1-.063-.324 4.499 4.499 0 0 1 .24-1.585c.045-.132.089-.252.104-.383.028-.156.028-.38-.114-.516-.131-.128-.337-.18-.504-.128-.194.056-.31.244-.372.392-.198.463-.25.95-.317 1.446-.044.327-.127.64-.293.926a2.717 2.717 0 0 1-.603.72c-.118.087-.222.123-.328.107a.376.376 0 0 1-.278-.208.875.875 0 0 1-.095-.315 3.361 3.36 0 0 1-.036-.616c.004-.223 0-.44.044-.658.075-.39.678-1.937.808-2.345.135-.407.262-.823.353-1.246.08-.38.123-.767.11-1.15-.007-.277-.07-.576-.288-.736a.611.61 0 0 0-.603-.048.968.968 0 0 0-.455.428 2.53 2.53 0 0 0-.226.59 12.01 12.01 0 0 0-.266 1.29c-.071.429-.138.848-.206 1.268-.06.355-.206 1.614-.261 1.88-.06.272-.175.54-.301.787-.131.268-.258.536-.408.791a.694.694 0 0 1-.175.224c-.08.06-.182.088-.27.048-.102-.048-.146-.176-.166-.292-.075-.435-.012-.875.072-1.302.083-.431.44-2.4.519-2.851.099-.532.24-1.05.285-1.59.028-.388.09-.88-.202-1.187-.115-.136-.31-.16-.44-.136-.174.036-.31.176-.388.296-.1.128-.186.28-.258.467-.115.284-.186.615-.261.91l-.032.129c-.083.383-.143.77-.186 1.162a16.95 16.948 0 0 0-.06.632c-.008.1-.016.203-.027.307 0 .08.007.168-.028.244a.304.304 0 0 1-.052.068c-.08.072-.202.06-.31.056-.557-.016-1.045.3-1.35.755-.18.252-.281.542-.39.834-.01.048-.034.1-.054.152-.051.143-.13.327-.222.511a3.037 3.037 0 0 1-.317.46 3.285 3.285 0 0 1-.384.41 1.123 1.123 0 0 1-.515.26c-.174.04-.384-.043-.543-.203a.916.916 0 0 1-.206-.54c-.004-.055-.004-.115.028-.163.05-.068.146-.072.23-.076a1.623 1.623 0 0 0 1.375-1.015c.138-.34.178-.698.122-1.046a1.193 1.193 0 0 0-.19-.48.9.9 0 0 0-.396-.323c-.293-.14-.658-.127-1.01.004-.575.232-.951.74-1.134 1.562l-.02.088c-.114.487-.23 1-.582 1.354-.127.12-.261.163-.368.143-.044-.004-.08-.04-.103-.075-.096-.16.003-.532.15-1a4.1 4.1 0 0 0 .1-.366.925.925 0 0 0-.108-.495.783.783 0 0 0-.372-.324c-.143-.064-.31-.06-.468-.06h-.047c-.044 0-.103 0-.151-.012a.215.215 0 0 1-.147-.127.485.485 0 0 1 .016-.232c.004-.02.012-.048.016-.072a.368.368 0 0 0-.162-.412.509.509 0 0 0-.468-.036.768.768 0 0 0-.364.348.769.769 0 0 0-.103.48c.04.13.07.32.043.475-.055.28-.222.51-.384.74-.04.05-.072.106-.107.16a4.96 4.96 0 0 1-.706.825c-.372.335-.804.575-1.232.67-.745.165-1.506-.06-1.91-.734-.222-.38-.32-.827-.348-1.266a5.425 5.425 0 0 1 .424-2.516c.328-.76.816-1.52 1.715-1.614.353-.04.753.083.912.4.115.23.075.506 0 .75-.072.244-.175.49-.18.75-.003.26.124.54.37.616.238.072.495-.08.634-.29.138-.21.186-.46.245-.704a6.282 6.281 0 0 1 .662-1.634c.139-.236.297-.488.254-.76a.543.543 0 0 0-.373-.415.543.543 0 0 0-.535.144c-.134.148-.206.371-.387.43-.17.06-.35-.055-.507-.134-.6-.32-1.336-.312-1.963-.048-.634.25-1.146.735-1.526 1.294C.462 8.53.098 9.508.022 10.48c-.027.34-.031.695 0 1.038.036.46.1.854.214 1.206.139.423.317.79.547 1.094.266.34.587.6.94.747.372.148.784.22 1.192.208a3.172 3.172 0 0 0 1.177-.283 4.29 4.29 0 0 0 1.026-.68c.309-.26.594-.559.84-.89.162-.224.309-.46.44-.708a4.83 4.83 0 0 0 .178-.383c.044-.104.087-.215.202-.26.056-.043.15-.02.202.013.064.04.115.075.135.135.048.116.02.232-.004.332v.012c-.028.1-.055.203-.091.303-.14.424-.238.811-.16 1.195.045.207.128.387.25.527a.84.84 0 0 0 .504.264c.246.04.51-.028.725-.132.143-.068.278-.156.397-.26.06-.06.122-.12.174-.184.044-.06.087-.147.178-.143a.15.15 0 0 1 .107.064c.028.031.04.071.06.115.23.52.776.84 1.335.84h.07c.27 0 .556-.093.79-.22.27-.14.48-.348.7-.552.02-.016.045-.04.073-.044.035-.008.07.012.099.044a.26.26 0 0 1 .047.1c.135.34.46.6.824.66a1.1 1.1 0 0 0 .99-.356c.056-.06.104-.128.167-.176.064-.044.15-.076.222-.044.107.04.135.164.182.268.107.235.357.371.615.375.289 0 .554-.148.764-.34.195-.183.353-.399.516-.61a.328.328 0 0 1 .106-.096c.04-.024.096-.028.13 0 .033.024.045.06.06.091.163.4.587.652 1.01.648.417-.004.809-.224 1.103-.516.095-.092.194-.2.32-.21.14-.017.207.114.254.22.072.142.115.238.25.338.158.116.36.152.547.1.17-.04.34-.156.47-.316.072-.088.112-.204.19-.284.092-.087.132.028.136.1.016.116.016.236.008.352-.016.236-.052.471-.08.703-.011.068-.02.136-.063.188-.06.068-.166.08-.253.064a2.898 2.898 0 0 0-.321-.028l-.14-.016c-.201-.012-.4-.036-.61-.044h-.185c-.404 0-.733.048-1.03.16-.48.187-.852.57-1.003 1.018a1.305 1.305 0 0 0-.052.64c.04.203.13.403.282.587.265.315.68.515 1.149.543.408.02.852-.064 1.292-.26.848-.367 1.482-1.094 1.696-1.95 0-.02.01-.039.023-.043.298-.104.57-.248.813-.428.245-.187.467-.399.65-.643.09-.12.174-.243.253-.37.07-.125.13-.257.202-.38a.906.906 0 0 0 .13-.316.411.411 0 0 0-.05-.328.257.257 0 0 0-.135-.124m-13.68-1.63c.017-.071.045-.14.06-.206a1.9 1.9 0 0 1 .262-.504c.04-.048.08-.1.135-.136a.246.246 0 0 1 .186-.048c.107.02.183.128.202.236.032.18-.04.396-.114.555a1.097 1.097 0 0 1-.31.415c-.06.044-.114.088-.178.116-.028.008-.063.028-.115.028h-.016c-.055 0-.114-.028-.126-.088a.827.827 0 0 1 .015-.367m4.308-.184c-.004.072-.024.148-.028.223a4.91 4.91 0 0 0 0 .779c.012.152.047.3-.016.444a1.069 1.069 0 0 1-.567.643.555.555 0 0 1-.245.056c-.02 0-.04-.004-.06-.004-.12 0-.214-.092-.265-.18a.871.87 0 0 1-.1-.272 2.129 2.129 0 0 1 .072-1.122c.08-.22.202-.435.38-.594a.874.874 0 0 1 .563-.24.31.31 0 0 1 .206.064c.04.044.06.104.056.164a.05.05 0 0 1 .004.04m6.43 4.653c-.015.044-.06.104-.08.14-.042.08-.102.163-.161.235a2.562 2.562 0 0 1-.317.304c-.238.18-.503.311-.777.387a2.025 2.025 0 0 1-.487.072h-.04a.795.795 0 0 1-.515-.18.433.433 0 0 1-.158-.25.537.537 0 0 1 .047-.305.776.776 0 0 1 .38-.383c.326-.16.682-.176 1.019-.16.139.004.265.012.4.02.107.004.218.012.325.024.056 0 .115.004.17.012.044.004.092-.004.135.008.06.004.068.036.06.076"></path>
-				</svg
-          ></a>
-        </div>
-        <nav id="home-nav" class="site-nav">
-          <a href="https://medium.com/@mehmetyavuzyagis">Blog</a>
-          <a href="https://yavuzyagis.dev/about.html">About</a>
-        </nav>
-      </div>
-      <div id="home-footer">
-        <p>
-          &copy; 2022
-          <a href="https://yavuzyagis.dev">M. Yavuz YAGIS</a> &#183;
-          <a
-            href="https://creativecommons.org/licenses/by-nc/4.0/"
-            target="_blank"
-            rel="noopener"
-            >CC BY-NC 4.0</a
-          >
-          &#183;
-          <a
-            href="https://medium.com/@mehmetyavuzyagis"
-            target="_blank"
-            title="rss"
-            ><svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              class="feather feather-rss"
-            >
-              <path d="M4 11a9 9 0 0 1 9 9"></path>
-              <path d="M4 4a16 16 0 0 1 16 16"></path>
-              <circle cx="5" cy="19" r="1"></circle></svg
-          ></a>
-        </p>
-      </div>
+  /* hero */
+  .hero{position:relative;z-index:2;padding:70px 0 60px;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;}
+  .h-eyebrow{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--blue);margin-bottom:22px;display:flex;align-items:center;gap:10px;}
+  .h-eyebrow::before{content:"";width:30px;height:1.5px;background:var(--blue);}
+  h1{font-family:"EB Garamond",serif;font-weight:500;font-size:clamp(44px,7vw,76px);line-height:1.0;letter-spacing:-.01em;margin:0 0 20px;}
+  .h-lede{font-size:clamp(19px,2.3vw,23px);line-height:1.5;color:var(--text-2);max-width:34ch;margin:0 0 30px;font-weight:400;}
+  .h-lede em{font-style:italic;color:var(--blue);font-weight:500;}
+  .h-cta{display:flex;gap:14px;flex-wrap:wrap;}
+  .btn{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.02em;padding:12px 20px;border-radius:8px;cursor:pointer;transition:all .2s ease;display:inline-flex;align-items:center;gap:8px;border:1px solid transparent;}
+  .btn.primary{background:var(--blue);color:#fff;}
+  html[data-theme="dark"] .btn.primary{color:#0E131E;}
+  .btn.primary:hover{transform:translateY(-2px);box-shadow:0 8px 22px var(--blue-soft);}
+  .btn.ghost{background:transparent;border-color:var(--line-2);color:var(--text);}
+  .btn.ghost:hover{border-color:var(--blue);color:var(--blue);transform:translateY(-2px);}
+
+  /* pendulum */
+  .pend-wrap{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:340px;}
+  .glow{position:absolute;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,var(--blue-soft),transparent 65%);filter:blur(10px);animation:breathe 7s ease-in-out infinite;}
+  @keyframes breathe{50%{transform:scale(1.12);opacity:.7;}}
+  svg.pendulum{position:relative;width:100%;max-width:400px;height:auto;overflow:visible;}
+  .ref{stroke:var(--line-2);stroke-width:1.2;stroke-dasharray:2 5;opacity:.7;}
+  .arc{fill:none;stroke:var(--line-2);stroke-width:1.4;stroke-dasharray:2 6;stroke-linecap:round;}
+  .rodline{stroke:var(--blue);stroke-width:2;stroke-linecap:round;}
+  .bob{fill:var(--blue);}
+  .bob-ring{fill:none;stroke:var(--blue);stroke-width:1.3;opacity:.35;}
+  .pivot{fill:var(--text);}
+  .zdot{stroke:none;}
+  .zdot.l{fill:var(--blue);}
+  .zdot.c{fill:var(--muted);}
+  .zdot.r{fill:var(--red);}
+  .zlabel{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.06em;fill:var(--muted);}
+  .zlabel.l{fill:var(--blue);}
+  .zlabel.r{fill:var(--red);}
+  .pend-cap{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.04em;color:var(--muted);text-align:center;margin-top:8px;line-height:1.5;}
+  .pend-cap b{color:var(--text);font-weight:500;}
+
+  /* sections */
+  section.blk{position:relative;z-index:2;padding:64px 0;border-top:1px solid var(--line);}
+  .s-eyebrow{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin-bottom:16px;display:flex;align-items:center;gap:9px;}
+  .s-eyebrow .n{color:var(--muted);}
+  h2{font-family:"EB Garamond",serif;font-weight:500;font-size:clamp(30px,4.4vw,44px);line-height:1.08;letter-spacing:-.01em;margin:0 0 24px;}
+  h2 em{font-style:italic;}
+  p.body{font-size:18px;line-height:1.66;color:var(--text-2);margin:0 0 18px;max-width:66ch;}
+  p.body strong{color:var(--text);font-weight:600;}
+  p.body em{font-style:italic;color:var(--blue);}
+  .lead{font-size:21px;line-height:1.55;color:var(--text);max-width:64ch;font-weight:400;}
+
+  /* about layout */
+  .about-grid{display:grid;grid-template-columns:1fr 300px;gap:48px;align-items:start;}
+  .facts-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px;box-shadow:var(--shadow);position:sticky;top:90px;}
+  .facts-card h4{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 16px;font-weight:500;}
+  .fact-row{padding:11px 0;border-top:1px solid var(--line);font-size:14.5px;line-height:1.4;}
+  .fact-row:first-of-type{border-top:none;}
+  .fact-row .fk{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:3px;}
+  .fact-row .fv{color:var(--text);}
+  .langbars{margin-top:4px;}
+  .lb{display:flex;align-items:center;gap:9px;font-size:13px;padding:4px 0;}
+  .lb .name{width:64px;color:var(--text-2);}
+  .lb .track{flex:1;height:5px;background:var(--line);border-radius:3px;overflow:hidden;}
+  .lb .fill{height:100%;background:linear-gradient(90deg,var(--blue),var(--blue-2));border-radius:3px;}
+
+  /* research threads */
+  .threads{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:34px;}
+  .thread{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px 24px 22px;box-shadow:var(--shadow);transition:transform .25s ease,border-color .25s ease;position:relative;overflow:hidden;}
+  .thread::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--blue);opacity:0;transition:opacity .25s;}
+  .thread:hover{transform:translateY(-4px);border-color:var(--line-2);}
+  .thread:hover::before{opacity:1;}
+  .thread .angle{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--red);margin-bottom:12px;}
+  .thread h3{font-family:"EB Garamond",serif;font-weight:600;font-size:23px;margin:0 0 10px;line-height:1.15;}
+  .thread p{font-size:15px;line-height:1.55;color:var(--text-2);margin:0 0 14px;}
+  .thread .st{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:20px;display:inline-block;}
+  .st.review{color:var(--blue);border:1px solid var(--blue);}
+  .st.planned{color:var(--muted);border:1px solid var(--line-2);}
+  .st.synth{color:var(--red);border:1px solid var(--red);}
+
+  /* work list */
+  .worklist{margin-top:20px;}
+  .witem{display:grid;grid-template-columns:130px 1fr;gap:22px;padding:20px 0;border-top:1px solid var(--line);}
+  .witem:last-child{border-bottom:1px solid var(--line);}
+  .wleft{display:flex;flex-direction:column;gap:8px;}
+  .wkind{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);}
+  .wstat{font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:20px;width:max-content;}
+  .wstat.pub{background:var(--blue);color:#fff;}
+  html[data-theme="dark"] .wstat.pub{color:#0E131E;}
+  .wstat.rev{color:var(--blue);border:1px solid var(--blue);}
+  .wstat.forth{color:var(--muted);border:1px solid var(--line-2);}
+  .wstat.conf{color:var(--red);border:1px solid var(--red);}
+  .wttl{font-family:"EB Garamond",serif;font-size:21px;font-weight:500;line-height:1.28;margin:0 0 5px;}
+  .wttl em{font-style:italic;}
+  .wmeta{font-size:14.5px;color:var(--muted);}
+  .wmeta a{color:var(--blue);border-bottom:1px solid var(--blue-soft);}
+  .wmeta a:hover{border-bottom-color:var(--blue);}
+
+  /* writing */
+  .posts{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px;}
+  .post{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:var(--shadow);transition:transform .25s;display:flex;flex-direction:column;gap:12px;min-height:180px;}
+  .post:hover{transform:translateY(-4px);}
+  .post .tagp{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--red);}
+  .post h3{font-family:"EB Garamond",serif;font-size:20px;font-weight:500;margin:0;line-height:1.22;}
+  .post p{font-size:14px;color:var(--muted);margin:0;flex:1;}
+  .post .rd{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--blue);margin-top:auto;}
+  .post.soon{opacity:.72;}
+
+  /* contact */
+  .contact-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;}
+  .clinks{display:flex;flex-direction:column;gap:2px;}
+  .clink{display:flex;align-items:center;justify-content:space-between;padding:15px 4px;border-top:1px solid var(--line);font-size:16px;transition:padding .2s,color .2s;}
+  .clink:last-child{border-bottom:1px solid var(--line);}
+  .clink:hover{padding-left:12px;color:var(--blue);}
+  .clink .ck{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);}
+  .clink:hover .ck{color:var(--blue);}
+  .clink .arr{color:var(--blue);opacity:0;transition:opacity .2s,transform .2s;transform:translateX(-6px);}
+  .clink:hover .arr{opacity:1;transform:translateX(0);}
+
+  footer{position:relative;z-index:2;border-top:1px solid var(--line);padding:34px 0 60px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted);letter-spacing:.02em;}
+  footer .dot{width:6px;height:6px;border-radius:50%;background:var(--red);display:inline-block;margin-right:7px;}
+
+  /* reveal */
+  .reveal{opacity:1;transform:none;}
+  html.js .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);}
+  html.js .reveal.in{opacity:1;transform:none;}
+  .hero .reveal{transition-delay:var(--d,0s);}
+
+  /* lang */
+  [data-fr]{display:none;}
+  html[lang="fr"] [data-en]{display:none;}
+  html[lang="fr"] [data-fr]{display:revert;}
+
+  @media (max-width:860px){
+    .wrap{padding:0 22px;}
+    .bar-in{padding:12px 22px;gap:12px;}
+    .brand{font-size:18px;white-space:nowrap;}
+    nav.links{gap:16px;font-size:12px;}
+    .hero{grid-template-columns:1fr;gap:10px;padding-top:44px;}
+    .pend-wrap{order:-1;min-height:260px;margin-bottom:8px;}
+    svg.pendulum{max-width:300px;}
+    .about-grid{grid-template-columns:1fr;gap:28px;}
+    .facts-card{position:static;}
+    .threads{grid-template-columns:1fr;}
+    .posts{grid-template-columns:1fr;}
+    .contact-grid{grid-template-columns:1fr;gap:24px;}
+    nav.links a.nav-hide{display:none;}
+    .witem{grid-template-columns:1fr;gap:10px;}
+    .wleft{flex-direction:row;align-items:center;gap:12px;}
+  }
+  @media (max-width:560px){
+    body{font-size:17px;}
+    .wrap{padding:0 18px;}
+    .bar-in{padding:10px 18px;flex-wrap:wrap;}
+    .brand{flex:1 1 auto;min-width:0;}
+    .ctrls{gap:8px;}
+    nav.links{order:3;width:100%;justify-content:center;gap:24px;padding-top:2px;}
+    .hero{padding:34px 0 46px;}
+    h1{font-size:clamp(42px,14vw,58px);}
+    .h-eyebrow{font-size:11px;letter-spacing:.12em;align-items:flex-start;}
+    .h-eyebrow::before{width:22px;margin-top:9px;flex:0 0 auto;}
+    .h-lede{font-size:18px;max-width:100%;}
+    .h-cta{display:grid;grid-template-columns:1fr;gap:10px;}
+    .btn{justify-content:center;width:100%;padding:12px 14px;}
+    .pend-wrap{min-height:230px;}
+    .glow{width:260px;height:260px;}
+    svg.pendulum{max-width:280px;}
+    section.blk{padding:48px 0;}
+    .facts-card,.thread,.post{border-radius:8px;padding:20px;}
+    .clink{align-items:flex-start;gap:14px;font-size:15px;overflow-wrap:anywhere;}
+    footer{align-items:flex-start;flex-direction:column;}
+  }
+  @media (max-width:380px){
+    .brand{font-size:17px;}
+    nav.links{gap:18px;}
+    .langtog button{padding:6px 8px;}
+    .toggle{width:34px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;scroll-behavior:auto!important;}
+    .rod{transform:rotate(-16deg);transform-box:view-box;transform-origin:200px 54px;}
+    .glow{animation:none;}
+    html.js .reveal,.reveal{opacity:1;transform:none;}
+  }
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="#top"><span class="dot"></span>M. Yavuz Yağış</a>
+    <nav class="links">
+      <a class="nav-hide" href="#about" data-en>about</a><a class="nav-hide" href="#about" data-fr>à&nbsp;propos</a>
+      <a href="#research" data-en>research</a><a href="#research" data-fr>recherche</a>
+      <a class="nav-hide" href="#work" data-en>work</a><a class="nav-hide" href="#work" data-fr>travaux</a>
+      <a class="nav-hide" href="#writing" data-en>writing</a><a class="nav-hide" href="#writing" data-fr>écrits</a>
+      <a href="#contact">contact</a>
+    </nav>
+    <div class="ctrls">
+      <span class="langtog" role="group" aria-label="Language">
+        <button id="l-en" class="on" onclick="setLang('en')" aria-pressed="true">EN</button>
+        <button id="l-fr" onclick="setLang('fr')" aria-pressed="false">FR</button>
+      </span>
+      <button class="toggle" id="themeBtn" onclick="toggleTheme()" aria-label="Toggle theme">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" id="themeIcon"></svg>
+      </button>
     </div>
   </div>
+</header>
 
-  </body>
+<div class="wrap" id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="h-text">
+      <div class="h-eyebrow reveal" style="--d:.05s"><span data-en>Doctoral researcher · Political sociology of the state</span><span data-fr>Doctorant · Sociologie politique de l'État</span></div>
+      <h1 class="reveal" style="--d:.12s">Mehmet<br>Yavuz Yağış</h1>
+      <p class="h-lede reveal" data-en style="--d:.2s">I study sovereignty as the management of a gap — the distance between the authority to command (<em>auctoritas</em>) and the capacity to enforce (<em>potestas</em>) — and the repertoires rulers use to govern it.</p>
+      <p class="h-lede reveal" data-fr style="--d:.2s">J'étudie la souveraineté comme la gestion d'un écart — la distance entre l'autorité de commander (<em>auctoritas</em>) et la capacité de contraindre (<em>potestas</em>) — et les répertoires par lesquels les gouvernants l'administrent.</p>
+      <div class="h-cta reveal" style="--d:.28s">
+        <a class="btn primary" href="#research"><span data-en>Explore the research</span><span data-fr>Voir la recherche</span> →</a>
+        <a class="btn ghost" href="mailto:mehmetyavuzyagis@gmail.com?subject=CV%20request"><span data-en>Request CV</span><span data-fr>Demander le CV</span></a>
+      </div>
+    </div>
+    <div class="pend-wrap reveal" style="--d:.34s">
+      <div class="glow" aria-hidden="true"></div>
+      <svg class="pendulum" viewBox="0 0 400 244" role="img" aria-label="A pendulum whose swing angle activates a distinct governing repertoire: mimicry, managed middle, or coercive performance.">
+        <!-- alignment reference + swing arc -->
+        <line class="ref" x1="200" y1="54" x2="200" y2="200"/>
+        <path class="arc" d="M 127 180 A 146 146 0 0 1 273 180"/>
+
+        <!-- zone markers that light as the bob passes over them -->
+        <circle class="zdot l" cx="127" cy="180" r="5">
+          <animate attributeName="r" values="7;3;7" keyTimes="0;0.5;1" dur="6s" calcMode="spline" keySplines="0.42 0 0.58 1;0.42 0 0.58 1" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="1;.28;1" keyTimes="0;0.5;1" dur="6s" repeatCount="indefinite"/>
+        </circle>
+        <circle class="zdot c" cx="200" cy="200" r="4">
+          <animate attributeName="r" values="3;7;3;7;3" keyTimes="0;0.25;0.5;0.75;1" dur="6s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values=".28;1;.28;1;.28" keyTimes="0;0.25;0.5;0.75;1" dur="6s" repeatCount="indefinite"/>
+        </circle>
+        <circle class="zdot r" cx="273" cy="180" r="5">
+          <animate attributeName="r" values="3;7;3" keyTimes="0;0.5;1" dur="6s" calcMode="spline" keySplines="0.42 0 0.58 1;0.42 0 0.58 1" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values=".28;1;.28" keyTimes="0;0.5;1" dur="6s" repeatCount="indefinite"/>
+        </circle>
+
+        <!-- repertoire labels under each angle -->
+        <text class="zlabel l" x="120" y="203" text-anchor="middle">mimicry</text>
+        <text class="zlabel c" x="200" y="230" text-anchor="middle">managed middle</text>
+        <text class="zlabel r" x="280" y="203" text-anchor="middle">performance</text>
+
+        <!-- the swinging rod: rotates about the pivot (200,54) -->
+        <g class="rod">
+          <animateTransform attributeName="transform" attributeType="XML" type="rotate"
+            values="-30 200 54; 30 200 54; -30 200 54" keyTimes="0;0.5;1"
+            dur="6s" calcMode="spline" keySplines="0.42 0 0.58 1;0.42 0 0.58 1" repeatCount="indefinite"/>
+          <line class="rodline" x1="200" y1="54" x2="200" y2="200"/>
+          <circle class="bob-ring" cx="200" cy="200" r="16"/>
+          <circle class="bob" cx="200" cy="200" r="10"/>
+        </g>
+        <circle class="pivot" cx="200" cy="54" r="4.5"/>
+      </svg>
+      <div class="pend-cap" data-en><b>auctoritas</b> and <b>potestas</b> drift independently.<br>the angle of divergence activates the repertoire.</div>
+      <div class="pend-cap" data-fr><b>auctoritas</b> et <b>potestas</b> divergent librement.<br>l'angle d'écart active le répertoire.</div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="blk" id="about">
+    <div class="s-eyebrow"><span class="n">01</span><span data-en>About</span><span data-fr>À propos</span></div>
+    <div class="about-grid">
+      <div>
+        <h2 data-en>A scholar-practitioner of the state and its <em>edges</em></h2>
+        <h2 data-fr>Un chercheur-praticien de l'État et de ses <em>marges</em></h2>
+
+        <p class="body" data-en>I am a political scientist and humanitarian practitioner. My work sits in the historical sociology of the political and moves between political theory, critical security studies, and the everyday practice of the state.</p>
+        <p class="body" data-fr>Je suis politiste et praticien de l'humanitaire. Mes travaux relèvent de la sociologie historique du politique et circulent entre théorie politique, études critiques de sécurité et pratique ordinaire de l'État.</p>
+
+        <p class="body" data-en>For over a decade I have worked in humanitarian operations across Chad, Burundi, Ethiopia, Cameroon, Tanzania, and Mauritania, designing and running aid campaigns in conditions of scarcity and conflict. That fieldwork is not a sideline to the research; it is where the questions come from. I also build the technical systems the research runs on, from corpus tooling to locally deployed language models.</p>
+        <p class="body" data-fr>Depuis plus de dix ans, je travaille dans l'action humanitaire au Tchad, au Burundi, en Éthiopie, au Cameroun, en Tanzanie et en Mauritanie, concevant et conduisant des campagnes d'aide en contexte de pénurie et de conflit. Ce terrain n'est pas annexe à la recherche : c'est de là que viennent les questions. Je conçois aussi les systèmes techniques sur lesquels la recherche s'appuie, de l'outillage de corpus aux modèles de langue déployés localement.</p>
+
+        <p class="body" data-en>I hold a research MA in International Relations and Political Science from TOBB University of Economics and Technology, and completed doctoral coursework and comprehensive examinations in the same field at Koç University. I am beginning a doctorate at Boğaziçi University, where I develop the framework below.</p>
+        <p class="body" data-fr>Je suis titulaire d'un master recherche en relations internationales et science politique (TOBB ETÜ) et j'ai validé le tronc doctoral et les examens de synthèse dans la même discipline à l'université Koç. Je commence un doctorat à l'université de Boğaziçi, où je développe le cadre présenté ci-dessous.</p>
+      </div>
+
+      <aside class="facts-card">
+        <h4 data-en>At a glance</h4><h4 data-fr>En bref</h4>
+        <div class="fact-row"><span class="fk" data-en>Based in</span><span class="fk" data-fr>Basé à</span><span class="fv">Istanbul, Türkiye</span></div>
+        <div class="fact-row"><span class="fk" data-en>Field</span><span class="fk" data-fr>Discipline</span><span class="fv" data-en>Political science · IR · political sociology</span><span class="fv" data-fr>Science politique · RI · sociologie politique</span></div>
+        <div class="fact-row"><span class="fk" data-en>Fieldwork</span><span class="fk" data-fr>Terrain</span><span class="fv" data-en>Humanitarian operations since 2012</span><span class="fv" data-fr>Action humanitaire depuis 2012</span></div>
+        <div class="fact-row"><span class="fk" data-en>Also builds</span><span class="fk" data-fr>Aussi</span><span class="fv" data-en>Research systems · NLP · local LLMs</span><span class="fv" data-fr>Systèmes de recherche · TAL · LLM locaux</span></div>
+        <div class="fact-row">
+          <span class="fk" data-en>Languages</span><span class="fk" data-fr>Langues</span>
+          <div class="langbars">
+            <div class="lb"><span class="name">Türkçe</span><span class="track"><span class="fill" style="width:100%"></span></span></div>
+            <div class="lb"><span class="name">English</span><span class="track"><span class="fill" style="width:95%"></span></span></div>
+            <div class="lb"><span class="name">العربية</span><span class="track"><span class="fill" style="width:55%"></span></span></div>
+            <div class="lb"><span class="name">Français</span><span class="track"><span class="fill" style="width:40%"></span></span></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- RESEARCH -->
+  <section class="blk" id="research">
+    <div class="s-eyebrow"><span class="n">02</span><span data-en>Research</span><span data-fr>Recherche</span></div>
+    <h2 data-en><em>Sovereignty</em> as Gap Management</h2>
+    <h2 data-fr>La <em>souveraineté</em> comme gestion de l'écart</h2>
+    <p class="lead reveal" data-en>Contemporary sovereignty theory struggles with a puzzle. Institutionalized states in legitimacy crises adopt the repertoires we attribute to fragile or insurgent orders, while movements with almost no institutional capacity reproduce the administrative grammar of the state before they hold one.</p>
+    <p class="lead reveal" data-fr>La théorie de la souveraineté bute sur une énigme. Des États institutionnalisés en crise de légitimité adoptent les répertoires que l'on attribue aux ordres fragiles ou insurgés, tandis que des mouvements presque dépourvus de capacité institutionnelle reproduisent la grammaire administrative de l'État avant même d'en détenir un.</p>
+    <p class="body reveal" style="margin-top:18px" data-en>I argue that sovereignty is neither a threshold to cross nor a quantity to hold, but an unstable relationship between two dimensions, <em>auctoritas</em> and <em>potestas</em>, that drift apart and must be continuously managed. I model this as a <strong>pendulum rather than a spectrum</strong>: the angle of divergence at any moment activates a specific governing repertoire. The gap itself, and the repertoires that manage it, are the object of the work.</p>
+    <p class="body reveal" data-fr>Je soutiens que la souveraineté n'est ni un seuil à franchir ni une quantité à détenir, mais une relation instable entre deux dimensions, <em>auctoritas</em> et <em>potestas</em>, qui divergent et qu'il faut administrer en continu. Je la modélise comme un <strong>pendule plutôt qu'un spectre</strong> : l'angle d'écart, à chaque instant, active un répertoire de gouvernement spécifique. L'écart lui-même, et les répertoires qui l'administrent, constituent l'objet de la recherche.</p>
+
+    <div class="threads">
+      <div class="thread reveal">
+        <div class="angle" data-en>Angle · the oscillating middle</div><div class="angle" data-fr>Angle · le milieu oscillant</div>
+        <h3 data-en>Conjunctural sovereignty</h3><h3 data-fr>Souveraineté conjoncturelle</h3>
+        <p data-en>An ethnographic study of a state that governs <em>through</em> the gap rather than closing it, holding legitimacy and force deliberately apart. Four mechanisms: symbolic saturation, selective coercion, governance by substitution, scarcity as technique.</p>
+        <p data-fr>Une étude ethnographique d'un État qui gouverne <em>par</em> l'écart au lieu de le résorber, maintenant à dessein la légitimité et la force disjointes. Quatre mécanismes : saturation symbolique, coercition sélective, gouvernement par substitution, rareté comme technique.</p>
+        <span class="st review" data-en>Under review · IPS</span><span class="st review" data-fr>En évaluation · IPS</span>
+      </div>
+
+      <div class="thread reveal">
+        <div class="angle" data-en>Angle · maximal auctoritas, thin potestas</div><div class="angle" data-fr>Angle · auctoritas maximale, potestas mince</div>
+        <h3 data-en>Jihadist sovereignty claims</h3><h3 data-fr>Revendications de souveraineté djihadistes</h3>
+        <p data-en>How armed movements assemble a state-like voice before they hold a state. Three operations — inverted parrhesia, the sovereign stitch, grammatical capture — read across ISIS, Imarat Kavkaz, and HTS. The negative case is the strongest contribution.</p>
+        <p data-fr>Comment des mouvements armés se dotent d'une voix étatique avant l'État. Trois opérations — parrhèsia inversée, couture souveraine, capture grammaticale — lues à travers l'EI, l'Imarat Kavkaz et HTS. Le cas négatif est l'apport le plus fort.</p>
+        <span class="st review" data-en>Under review</span><span class="st review" data-fr>En évaluation</span>
+      </div>
+
+      <div class="thread reveal">
+        <div class="angle" data-en>Angle · intact potestas, collapsed auctoritas</div><div class="angle" data-fr>Angle · potestas intacte, auctoritas effondrée</div>
+        <h3 data-en>Coercive performance</h3><h3 data-fr>Performance coercitive</h3>
+        <p data-en>France during the Gilets Jaunes: institutional capacity never threatened, symbolic legitimacy in freefall. Is the state's response legible as the staging of coercion in place of authority the state can no longer command?</p>
+        <p data-fr>La France pendant les Gilets Jaunes : capacité institutionnelle jamais menacée, légitimité symbolique en chute libre. La réponse de l'État se lit-elle comme une mise en scène de la coercition à la place d'une autorité qu'il ne commande plus ?</p>
+        <span class="st planned" data-en>Planned · doctoral</span><span class="st planned" data-fr>Prévue · doctorat</span>
+      </div>
+
+      <div class="thread reveal">
+        <div class="angle" data-en>Angle · the lower boundary</div><div class="angle" data-fr>Angle · la borne inférieure</div>
+        <h3 data-en>Zero-inheritance &amp; the synthesis</h3><h3 data-fr>Héritage nul &amp; la synthèse</h3>
+        <p data-en>Where both dimensions collapse at once and actors must reassemble the grammar of rule from nothing. The theoretical study extracts the typology as a standalone intervention that later work can cite rather than rebuild.</p>
+        <p data-fr>Là où les deux dimensions s'effondrent ensemble et où les acteurs doivent réassembler la grammaire du pouvoir à partir de rien. L'étude théorique dégage la typologie comme intervention autonome que les travaux ultérieurs pourront citer.</p>
+        <span class="st synth" data-en>In progress</span><span class="st synth" data-fr>En cours</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section class="blk" id="work">
+    <div class="s-eyebrow"><span class="n">03</span><span data-en>Selected work</span><span data-fr>Travaux choisis</span></div>
+    <h2 data-en>Publications &amp; papers</h2><h2 data-fr>Publications &amp; articles</h2>
+
+    <div class="worklist">
+      <div class="witem reveal">
+        <div class="wleft"><span class="wkind" data-en>Article</span><span class="wkind" data-fr>Article</span><span class="wstat pub" data-en>Published</span><span class="wstat pub" data-fr>Publié</span></div>
+        <div>
+          <div class="wttl">Competitive Jihadism: Understanding the Survival Strategies of Jihadist De Facto States</div>
+          <div class="wmeta" data-en>with Burak Bilgehan Özpek · <em>All Azimuth</em> 8(1), 2019, 23–36 · <a href="https://doi.org/10.20991/allazimuth.376259" target="_blank" rel="noopener">doi.org/10.20991/allazimuth.376259</a></div>
+          <div class="wmeta" data-fr>avec Burak Bilgehan Özpek · <em>All Azimuth</em> 8(1), 2019, 23–36 · <a href="https://doi.org/10.20991/allazimuth.376259" target="_blank" rel="noopener">doi.org/10.20991/allazimuth.376259</a></div>
+        </div>
+      </div>
+
+      <div class="witem reveal">
+        <div class="wleft"><span class="wkind" data-en>Working paper</span><span class="wkind" data-fr>Article de travail</span><span class="wstat rev" data-en>Under review</span><span class="wstat rev" data-fr>En évaluation</span></div>
+        <div>
+          <div class="wttl"><em>Before the State Speaks for Itself:</em> Inverted Parrhesia and Grammatical Capture in Jihadist Sovereignty Claims</div>
+          <div class="wmeta" data-en>A hermeneutic reading of sovereignty vocabulary across ISIS, Imarat Kavkaz, and Hayʾat Taḥrīr al-Shām, 2005–2026.</div>
+          <div class="wmeta" data-fr>Lecture herméneutique du vocabulaire de la souveraineté à travers l'EI, l'Imarat Kavkaz et Hayʾat Taḥrīr al-Shām, 2005–2026.</div>
+        </div>
+      </div>
+
+      <div class="witem reveal">
+        <div class="wleft"><span class="wkind" data-en>Working paper</span><span class="wkind" data-fr>Article de travail</span><span class="wstat rev" data-en>Under review</span><span class="wstat rev" data-fr>En évaluation</span></div>
+        <div>
+          <div class="wttl">Conjunctural Sovereignty as Governing the <em>Auctoritas–Potestas</em> Gap</div>
+          <div class="wmeta" data-en>Interpretive ethnography of everyday sovereignty, read as a modal case rather than a country study.</div>
+          <div class="wmeta" data-fr>Ethnographie interprétative de la souveraineté ordinaire, traitée comme cas modal plutôt que comme monographie nationale.</div>
+        </div>
+      </div>
+
+      <div class="witem reveal">
+        <div class="wleft"><span class="wkind" data-en>Book review</span><span class="wkind" data-fr>Recension</span><span class="wstat rev" data-en>Under review</span><span class="wstat rev" data-fr>En évaluation</span></div>
+        <div>
+          <div class="wttl">War Through Law: Juridical Authority and Insurgent State-Making in Afghanistan</div>
+          <div class="wmeta" data-en>Review of Adam Baczko, <em>The Taliban Courts</em> · <em>Journal of Intervention and Statebuilding</em></div>
+          <div class="wmeta" data-fr>Recension de Adam Baczko, <em>The Taliban Courts</em> · <em>Journal of Intervention and Statebuilding</em></div>
+        </div>
+      </div>
+
+      <div class="witem reveal">
+        <div class="wleft"><span class="wkind" data-en>Book review</span><span class="wkind" data-fr>Recension</span><span class="wstat forth" data-en>Forthcoming</span><span class="wstat forth" data-fr>À paraître</span></div>
+        <div>
+          <div class="wttl">Jaan Islam, <em>The Premodern Origins of Jihadi-Salafism</em></div>
+          <div class="wmeta" data-en>On the deep genealogy of Salafi-jihadist political thought.</div>
+          <div class="wmeta" data-fr>Sur la généalogie profonde de la pensée politique salafiste-djihadiste.</div>
+        </div>
+      </div>
+
+      <div class="witem reveal">
+        <div class="wleft"><span class="wkind" data-en>Conference</span><span class="wkind" data-fr>Communication</span><span class="wstat conf">ISA · 2019</span></div>
+        <div>
+          <div class="wttl">Marketing Jihad: Monopolizing an Ideology</div>
+          <div class="wmeta" data-en>with Belgin San Akca · International Studies Association Annual Convention, Toronto</div>
+          <div class="wmeta" data-fr>avec Belgin San Akca · Congrès annuel de l'International Studies Association, Toronto</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WRITING -->
+  <section class="blk" id="writing">
+    <div class="s-eyebrow"><span class="n">04</span><span data-en>Writing</span><span data-fr>Écrits</span></div>
+    <h2 data-en>Notes &amp; essays</h2><h2 data-fr>Notes &amp; essais</h2>
+    <p class="body" data-en>Shorter pieces on sovereignty, fieldwork, and method. Longer essays currently live on Medium; a research <em>carnet</em> on Hypothèses and public writing for French and English outlets are in preparation.</p>
+    <p class="body" data-fr>Textes courts sur la souveraineté, le terrain et la méthode. Les essais plus longs paraissent pour l'instant sur Medium ; un <em>carnet</em> de recherche sur Hypothèses et des textes pour des revues françaises et anglophones sont en préparation.</p>
+
+    <div class="posts">
+      <a class="post" href="https://medium.com/@mehmetyavuzyagis" target="_blank" rel="noopener">
+        <span class="tagp">Medium</span>
+        <h3 data-en>Essays &amp; field notes</h3><h3 data-fr>Essais &amp; notes de terrain</h3>
+        <p data-en>Current long-form writing, soon to be mirrored here.</p><p data-fr>Écrits longs actuels, bientôt repris ici.</p>
+        <span class="rd">medium.com/@mehmetyavuzyagis →</span>
+      </a>
+      <div class="post soon">
+        <span class="tagp">Hypothèses</span>
+        <h3 data-en>Research notebook</h3><h3 data-fr>Carnet de recherche</h3>
+        <p data-en>A French-facing research notebook on the auctoritas–potestas program.</p><p data-fr>Un carnet de recherche francophone sur le programme auctoritas–potestas.</p>
+        <span class="rd" data-en>in preparation</span><span class="rd" data-fr>en préparation</span>
+      </div>
+      <div class="post soon">
+        <span class="tagp" data-en>Public writing</span><span class="tagp" data-fr>Écriture publique</span>
+        <h3 data-en>Essays for wider readers</h3><h3 data-fr>Essais grand public</h3>
+        <p data-en>Pieces for African and French outlets, routing back to the research.</p><p data-fr>Textes pour des revues africaines et françaises, renvoyant à la recherche.</p>
+        <span class="rd" data-en>soon</span><span class="rd" data-fr>bientôt</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="blk" id="contact">
+    <div class="s-eyebrow"><span class="n">05</span><span>Contact</span></div>
+    <div class="contact-grid">
+      <div>
+        <h2 data-en>Let's talk</h2><h2 data-fr>Écrivons-nous</h2>
+        <p class="body" data-en>For collaboration, supervision, or writing enquiries. I read and correspond in Turkish, English, French, and Arabic.</p>
+        <p class="body" data-fr>Pour toute collaboration, direction de recherche ou proposition d'écriture. Je lis et corresponds en turc, anglais, français et arabe.</p>
+      </div>
+      <div class="clinks">
+        <a class="clink" href="mailto:mehmetyavuzyagis@gmail.com"><span><span class="ck" data-en>Email</span><span class="ck" data-fr>Courriel</span> · mehmetyavuzyagis@gmail.com</span><span class="arr">→</span></a>
+        <a class="clink" href="https://www.linkedin.com/in/myavuzyagis/" target="_blank" rel="noopener"><span><span class="ck">LinkedIn</span> · /in/myavuzyagis</span><span class="arr">→</span></a>
+        <a class="clink" href="https://orcid.org/0009-0006-9529-2289" target="_blank" rel="noopener"><span><span class="ck">ORCID</span> · 0009-0006-9529-2289</span><span class="arr">→</span></a>
+        <a class="clink" href="https://github.com/MYavuzYAGIS" target="_blank" rel="noopener"><span><span class="ck">GitHub</span> · MYavuzYAGIS</span><span class="arr">→</span></a>
+        <a class="clink" href="https://medium.com/@mehmetyavuzyagis" target="_blank" rel="noopener"><span><span class="ck">Medium</span> · @mehmetyavuzyagis</span><span class="arr">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span><span class="dot"></span>© 2026 Mehmet Yavuz Yağış</span>
+    <span data-en>Sovereignty · state authority · insurgent governance</span>
+    <span data-fr>Souveraineté · autorité étatique · gouvernance insurgée</span>
+    <span>Istanbul, TR</span>
+  </footer>
+
+</div>
+
+<script>
+  // theme
+  const sun='<path d="M12 3v2M12 19v2M5 5l1.5 1.5M17.5 17.5L19 19M3 12h2M19 12h2M5 19l1.5-1.5M17.5 6.5L19 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="12" r="3.6" stroke="currentColor" stroke-width="1.6"/>';
+  const moon='<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>';
+  function applyTheme(t){
+    document.documentElement.setAttribute('data-theme',t);
+    document.getElementById('themeIcon').innerHTML=(t==='dark')?sun:moon;
+    document.querySelectorAll('meta[name="theme-color"]').forEach(m=>m.remove());
+    const m=document.createElement('meta');m.name='theme-color';m.content=(t==='dark')?'#0E131E':'#F7F4EC';document.head.appendChild(m);
+  }
+  function toggleTheme(){const c=document.documentElement.getAttribute('data-theme');const n=(c==='dark')?'light':'dark';applyTheme(n);try{localStorage.setItem('yy-theme',n);}catch(e){}}
+  (function(){let t='light';try{const s=localStorage.getItem('yy-theme');if(s)t=s;else if(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';}catch(e){}applyTheme(t);})();
+
+  // language
+  function setLang(l){
+    document.documentElement.lang=l;
+    document.getElementById('l-en').classList.toggle('on',l==='en');
+    document.getElementById('l-fr').classList.toggle('on',l==='fr');
+    document.getElementById('l-en').setAttribute('aria-pressed',String(l==='en'));
+    document.getElementById('l-fr').setAttribute('aria-pressed',String(l==='fr'));
+    try{localStorage.setItem('yy-lang',l);}catch(e){}
+  }
+  (function(){let l='en';try{const s=localStorage.getItem('yy-lang');if(s)l=s;}catch(e){}setLang(l);})();
+
+  // respect reduced motion for the SVG pendulum (SMIL ignores CSS)
+  if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches){
+    document.querySelectorAll('svg.pendulum animate, svg.pendulum animateTransform').forEach(a=>a.remove());
+    const rod=document.querySelector('.rod'); if(rod){rod.setAttribute('transform','rotate(-16 200 54)');}
+  }
+
+  // reveal on scroll
+  if('IntersectionObserver' in window){
+    const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+    document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  }else{
+    document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));
+  }
+  // hero reveals fire immediately
+  window.addEventListener('load',()=>{document.querySelectorAll('.hero .reveal').forEach(el=>el.classList.add('in'));});
+
+  // progress + active nav
+  const prog=document.getElementById('progress');
+  const secs=[...document.querySelectorAll('section.blk')];
+  function onScroll(){const st=window.scrollY;const h=document.documentElement.scrollHeight-window.innerHeight;prog.style.width=(h>0?(st/h*100):0)+'%';
+    let cur='';secs.forEach(s=>{if(s.getBoundingClientRect().top<160)cur=s.id;});
+    document.querySelectorAll('nav.links a').forEach(a=>a.classList.remove('active'));
+    if(cur){document.querySelectorAll(`nav.links a[href="#${cur}"]`).forEach(a=>a.classList.add('active'));}}
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+</script>
+</body>
 </html>
