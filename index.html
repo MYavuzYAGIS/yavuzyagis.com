@@ -130,6 +130,29 @@
   .pend-cap{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.04em;color:var(--muted);text-align:center;margin-top:8px;line-height:1.5;}
   .pend-cap b{color:var(--text);font-weight:500;}
 
+  /* two-dimension gap figure */
+  .gapfig{background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:26px 26px 20px;margin-top:34px;}
+  .gapfig svg{width:100%;height:auto;display:block;overflow:visible;}
+  .gf-axis{stroke:var(--line-2);stroke-width:1.4;}
+  .gf-grid{stroke:var(--line);stroke-width:1;}
+  .gf-diag{stroke:var(--muted);stroke-width:1.4;stroke-dasharray:5 5;opacity:.75;}
+  .gf-band{fill:var(--muted);opacity:.055;}
+  .gf-zone{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.05em;fill:var(--muted);}
+  .gf-zone.m{fill:var(--blue);}
+  .gf-zone.p{fill:var(--red);}
+  .gf-ax-label{font-family:"IBM Plex Mono",monospace;font-size:12.5px;letter-spacing:.08em;fill:var(--text-2);}
+  .gf-tick{font-family:"IBM Plex Mono",monospace;font-size:10px;fill:var(--muted);}
+  .gf-proj{stroke:var(--line-2);stroke-width:1.1;stroke-dasharray:3 4;}
+  .gf-gap{stroke:var(--red);stroke-width:2.4;stroke-linecap:round;}
+  .gf-marker{fill:var(--blue);}
+  .gf-marker-ring{fill:none;stroke:var(--blue);stroke-width:1.4;opacity:.35;}
+  .gf-axdot{fill:var(--text-2);}
+  .gf-origin{fill:none;stroke:var(--muted);stroke-width:1.4;}
+  .gf-trail{fill:none;stroke:var(--blue);stroke-width:1.4;opacity:.22;}
+  .gf-note{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--muted);line-height:1.6;letter-spacing:.02em;margin:14px 0 0;padding-top:14px;border-top:1px solid var(--line);}
+  .gf-note b{color:var(--text);font-weight:500;}
+  .gf-note .sw{display:inline-block;width:22px;height:0;border-top:2.4px solid var(--red);vertical-align:middle;margin-right:6px;border-radius:2px;}
+
   /* sections */
   section.blk{position:relative;z-index:2;padding:64px 0;border-top:1px solid var(--line);}
   .s-eyebrow{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin-bottom:16px;display:flex;align-items:center;gap:9px;}
@@ -316,29 +339,10 @@
     </div>
     <div class="pend-wrap reveal" style="--d:.34s">
       <div class="glow" aria-hidden="true"></div>
-      <svg class="pendulum" viewBox="0 0 400 244" role="img" aria-label="A pendulum whose swing angle activates a distinct governing repertoire: mimicry, managed middle, or coercive performance.">
+      <svg class="pendulum" viewBox="0 0 400 232" role="img" aria-label="A pendulum swinging: the angle of divergence between auctoritas and potestas.">
         <!-- alignment reference + swing arc -->
         <line class="ref" x1="200" y1="54" x2="200" y2="200"/>
         <path class="arc" d="M 127 180 A 146 146 0 0 1 273 180"/>
-
-        <!-- zone markers that light as the bob passes over them -->
-        <circle class="zdot l" cx="127" cy="180" r="5">
-          <animate attributeName="r" values="7;3;7" keyTimes="0;0.5;1" dur="6s" calcMode="spline" keySplines="0.42 0 0.58 1;0.42 0 0.58 1" repeatCount="indefinite"/>
-          <animate attributeName="opacity" values="1;.28;1" keyTimes="0;0.5;1" dur="6s" repeatCount="indefinite"/>
-        </circle>
-        <circle class="zdot c" cx="200" cy="200" r="4">
-          <animate attributeName="r" values="3;7;3;7;3" keyTimes="0;0.25;0.5;0.75;1" dur="6s" repeatCount="indefinite"/>
-          <animate attributeName="opacity" values=".28;1;.28;1;.28" keyTimes="0;0.25;0.5;0.75;1" dur="6s" repeatCount="indefinite"/>
-        </circle>
-        <circle class="zdot r" cx="273" cy="180" r="5">
-          <animate attributeName="r" values="3;7;3" keyTimes="0;0.5;1" dur="6s" calcMode="spline" keySplines="0.42 0 0.58 1;0.42 0 0.58 1" repeatCount="indefinite"/>
-          <animate attributeName="opacity" values=".28;1;.28" keyTimes="0;0.5;1" dur="6s" repeatCount="indefinite"/>
-        </circle>
-
-        <!-- repertoire labels under each angle -->
-        <text class="zlabel l" x="120" y="203" text-anchor="middle">mimicry</text>
-        <text class="zlabel c" x="200" y="230" text-anchor="middle">managed middle</text>
-        <text class="zlabel r" x="280" y="203" text-anchor="middle">performance</text>
 
         <!-- the swinging rod: rotates about the pivot (200,54) -->
         <g class="rod">
@@ -403,6 +407,61 @@
     <p class="lead reveal" data-fr>La théorie de la souveraineté bute sur une énigme. Des États institutionnalisés en crise de légitimité adoptent les répertoires que l'on attribue aux ordres fragiles ou insurgés, tandis que des mouvements presque dépourvus de capacité institutionnelle reproduisent la grammaire administrative de l'État avant même d'en détenir un.</p>
     <p class="body reveal" style="margin-top:18px" data-en>I argue that sovereignty is neither a threshold to cross nor a quantity to hold, but an unstable relationship between two dimensions, <em>auctoritas</em> and <em>potestas</em>, that drift apart and must be continuously managed. I model this as a <strong>pendulum rather than a spectrum</strong>: the angle of divergence at any moment activates a specific governing repertoire. The gap itself, and the repertoires that manage it, are the object of the work.</p>
     <p class="body reveal" data-fr>Je soutiens que la souveraineté n'est ni un seuil à franchir ni une quantité à détenir, mais une relation instable entre deux dimensions, <em>auctoritas</em> et <em>potestas</em>, qui divergent et qu'il faut administrer en continu. Je la modélise comme un <strong>pendule plutôt qu'un spectre</strong> : l'angle d'écart, à chaque instant, active un répertoire de gouvernement spécifique. L'écart lui-même, et les répertoires qui l'administrent, constituent l'objet de la recherche.</p>
+
+    <div class="gapfig reveal">
+      <svg viewBox="0 0 620 396" role="img" aria-label="A plane with potestas on the horizontal axis and auctoritas on the vertical. A marker drifts, driven independently on each axis. The perpendicular distance from the alignment diagonal is the gap, and its side determines the governing repertoire.">
+        <!-- plot frame: x 110..390, y 330..50 -->
+        <line class="gf-grid" x1="110" y1="190" x2="390" y2="190"/>
+        <line class="gf-grid" x1="250" y1="330" x2="250" y2="50"/>
+
+        <!-- managed-middle band around the alignment diagonal -->
+        <polygon class="gf-band" points="110,300 360,50 390,50 390,80 140,330 110,330"/>
+        <line class="gf-diag" x1="110" y1="330" x2="390" y2="50"/>
+
+        <!-- axes -->
+        <line class="gf-axis" x1="110" y1="330" x2="390" y2="330"/>
+        <line class="gf-axis" x1="110" y1="330" x2="110" y2="50"/>
+        <text class="gf-ax-label" x="250" y="362" text-anchor="middle">potestas →</text>
+        <text class="gf-ax-label" x="76" y="190" text-anchor="middle" transform="rotate(-90 76 190)">auctoritas →</text>
+
+        <!-- zone labels -->
+        <text class="gf-zone m" x="150" y="92" data-en>mimicry</text>
+        <text class="gf-zone m" x="150" y="92" data-fr>mimétisme</text>
+        <text class="gf-zone p" x="380" y="308" text-anchor="end" data-en>coercive performance</text>
+        <text class="gf-zone p" x="380" y="308" text-anchor="end" data-fr>performance coercitive</text>
+        <text class="gf-zone" x="316" y="152" transform="rotate(-45 316 152)" data-en>alignment</text>
+        <text class="gf-zone" x="316" y="152" transform="rotate(-45 316 152)" data-fr>alignement</text>
+
+        <!-- origin: zero-inheritance -->
+        <circle class="gf-origin" cx="110" cy="330" r="7"/>
+        <text class="gf-tick" x="110" y="352" text-anchor="middle" data-en>zero-inheritance</text>
+        <text class="gf-tick" x="110" y="352" text-anchor="middle" data-fr>héritage nul</text>
+
+        <!-- live elements -->
+        <path class="gf-trail" id="gfTrail" d=""/>
+        <line class="gf-proj" id="gfProjX" x1="0" y1="0" x2="0" y2="0"/>
+        <line class="gf-proj" id="gfProjY" x1="0" y1="0" x2="0" y2="0"/>
+        <circle class="gf-axdot" id="gfDotX" cx="0" cy="330" r="4"/>
+        <circle class="gf-axdot" id="gfDotY" cx="110" cy="0" r="4"/>
+        <line class="gf-gap" id="gfGap" x1="0" y1="0" x2="0" y2="0"/>
+        <circle class="gf-marker-ring" id="gfRing" cx="0" cy="0" r="14"/>
+        <circle class="gf-marker" id="gfDot" cx="0" cy="0" r="7"/>
+
+        <!-- legend -->
+        <text class="gf-zone" x="424" y="112" data-en>the polity</text>
+        <text class="gf-zone" x="424" y="112" data-fr>la polité</text>
+        <text class="gf-tick" x="424" y="132" data-en>each axis moves on its own</text>
+        <text class="gf-tick" x="424" y="132" data-fr>chaque axe évolue seul</text>
+        <text class="gf-zone p" x="424" y="176" data-en>the gap</text>
+        <text class="gf-zone p" x="424" y="176" data-fr>l'écart</text>
+        <text class="gf-tick" x="424" y="196" data-en>distance from alignment</text>
+        <text class="gf-tick" x="424" y="196" data-fr>distance à l'alignement</text>
+        <text class="gf-tick" x="424" y="212" data-en>its side sets the repertoire</text>
+        <text class="gf-tick" x="424" y="212" data-fr>son côté fixe le répertoire</text>
+      </svg>
+      <p class="gf-note" data-en><b>Not a spectrum.</b> The two dimensions are plotted on separate axes and driven independently, so the marker can sit anywhere in the plane. The dashed diagonal is alignment; the <span class="sw"></span><b>red segment is the gap</b>, and which side of the diagonal it falls on is what activates mimicry or coercive performance. Both dimensions collapsing at once returns the polity to the origin.</p>
+      <p class="gf-note" data-fr><b>Ce n'est pas un spectre.</b> Les deux dimensions sont portées sur des axes distincts et évoluent indépendamment : le marqueur peut donc occuper n'importe quel point du plan. La diagonale en pointillé marque l'alignement ; le <span class="sw"></span><b>segment rouge est l'écart</b>, et le côté de la diagonale où il tombe active le mimétisme ou la performance coercitive. L'effondrement simultané des deux dimensions ramène la polité à l'origine.</p>
+    </div>
 
     <div class="threads">
       <div class="thread reveal">
@@ -597,6 +656,64 @@
   }
   // hero reveals fire immediately
   window.addEventListener('load',()=>{document.querySelectorAll('.hero .reveal').forEach(el=>el.classList.add('in'));});
+
+  // ---- two-dimension gap figure: each axis driven independently ----
+  (function(){
+    const dot=document.getElementById('gfDot');
+    if(!dot)return;
+    const ring=document.getElementById('gfRing'),gap=document.getElementById('gfGap'),
+          px=document.getElementById('gfProjX'),py=document.getElementById('gfProjY'),
+          dx=document.getElementById('gfDotX'),dy=document.getElementById('gfDotY'),
+          trail=document.getElementById('gfTrail');
+    const X0=110,Y0=330,S=280;                 // origin and square plot side
+    const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const pts=[];
+
+    // two independent oscillators: different frequencies and phases,
+    // so no fixed relationship between the dimensions ever holds
+    function auctoritas(t){return 0.52+0.30*Math.sin(0.62*t+0.4)+0.06*Math.sin(1.7*t);}
+    function potestas(t){return 0.50+0.28*Math.sin(0.41*t+2.3)+0.05*Math.sin(1.1*t+1.0);}
+
+    function frame(t){
+      const a=Math.min(0.97,Math.max(0.03,auctoritas(t)));
+      const p=Math.min(0.97,Math.max(0.03,potestas(t)));
+      const x=X0+p*S, y=Y0-a*S;
+
+      // perpendicular foot on the alignment diagonal (a === p)
+      const m=(a+p)/2, fx=X0+m*S, fy=Y0-m*S;
+
+      dot.setAttribute('cx',x); dot.setAttribute('cy',y);
+      ring.setAttribute('cx',x); ring.setAttribute('cy',y);
+      gap.setAttribute('x1',x); gap.setAttribute('y1',y);
+      gap.setAttribute('x2',fx); gap.setAttribute('y2',fy);
+      px.setAttribute('x1',x); px.setAttribute('y1',y); px.setAttribute('x2',x); px.setAttribute('y2',Y0);
+      py.setAttribute('x1',x); py.setAttribute('y1',y); py.setAttribute('x2',X0); py.setAttribute('y2',y);
+      dx.setAttribute('cx',x); dy.setAttribute('cy',y);
+
+      // marker takes the colour of the side it is on
+      const c=(a-p)>0.04?'var(--blue)':((p-a)>0.04?'var(--red)':'var(--muted)');
+      dot.style.fill=c; ring.style.stroke=c;
+
+      if(!reduce){
+        pts.push(x.toFixed(1)+','+y.toFixed(1));
+        if(pts.length>150)pts.shift();
+        trail.setAttribute('d','M '+pts.join(' L '));
+      }
+    }
+
+    if(reduce){ frame(0.9); return; }
+    let start=null,raf=null,running=false;
+    function loop(ts){ if(!start)start=ts; frame((ts-start)/1000); raf=requestAnimationFrame(loop); }
+    // only animate while the figure is on screen
+    const fig=document.querySelector('.gapfig');
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(es=>es.forEach(e=>{
+        if(e.isIntersecting&&!running){running=true;raf=requestAnimationFrame(loop);}
+        else if(!e.isIntersecting&&running){running=false;cancelAnimationFrame(raf);}
+      }),{threshold:.05}).observe(fig);
+      frame(0.9);
+    }else{ raf=requestAnimationFrame(loop); }
+  })();
 
   // progress + active nav
   const prog=document.getElementById('progress');
