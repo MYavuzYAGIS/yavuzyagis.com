@@ -149,11 +149,10 @@
   .fact-row:first-of-type{border-top:none;}
   .fact-row .fk{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:3px;}
   .fact-row .fv{color:var(--text);}
-  .langbars{margin-top:4px;}
-  .lb{display:flex;align-items:center;gap:9px;font-size:13px;padding:4px 0;}
-  .lb .name{width:64px;color:var(--text-2);}
-  .lb .track{flex:1;height:5px;background:var(--line);border-radius:3px;overflow:hidden;}
-  .lb .fill{height:100%;background:linear-gradient(90deg,var(--blue),var(--blue-2));border-radius:3px;}
+  .fchips{display:flex;flex-wrap:wrap;gap:6px 0;align-items:baseline;font-size:14px;color:var(--text);line-height:1.5;}
+  .fchips span:not(:last-child)::after{content:" · ";color:var(--line-2);}
+  .fconcepts{font-size:13.5px;line-height:1.5;color:var(--text);}
+  .fconcepts em{font-style:italic;color:var(--blue);}
 
   /* research threads */
   .threads{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:34px;}
@@ -382,13 +381,14 @@
         <div class="fact-row"><span class="fk" data-en>Fieldwork</span><span class="fk" data-fr>Terrain</span><span class="fv" data-en>Humanitarian operations since 2012</span><span class="fv" data-fr>Action humanitaire depuis 2012</span></div>
         <div class="fact-row"><span class="fk" data-en>Also builds</span><span class="fk" data-fr>Aussi</span><span class="fv" data-en>Research systems · NLP · local LLMs</span><span class="fv" data-fr>Systèmes de recherche · TAL · LLM locaux</span></div>
         <div class="fact-row">
-          <span class="fk" data-en>Languages</span><span class="fk" data-fr>Langues</span>
-          <div class="langbars">
-            <div class="lb"><span class="name">Türkçe</span><span class="track"><span class="fill" style="width:100%"></span></span></div>
-            <div class="lb"><span class="name">English</span><span class="track"><span class="fill" style="width:95%"></span></span></div>
-            <div class="lb"><span class="name">العربية</span><span class="track"><span class="fill" style="width:55%"></span></span></div>
-            <div class="lb"><span class="name">Français</span><span class="track"><span class="fill" style="width:40%"></span></span></div>
-          </div>
+          <span class="fk" data-en>Research languages</span><span class="fk" data-fr>Langues de recherche</span>
+          <div class="fchips" data-en><span>Turkish</span><span>English</span><span>Arabic</span><span>French</span></div>
+          <div class="fchips" data-fr><span>Turc</span><span>Anglais</span><span>Arabe</span><span>Français</span></div>
+        </div>
+        <div class="fact-row">
+          <span class="fk" data-en>Concepts</span><span class="fk" data-fr>Concepts</span>
+          <div class="fconcepts" data-en><em>conjunctural sovereignty</em> · <em>inverted parrhesia</em> · <em>grammatical capture</em></div>
+          <div class="fconcepts" data-fr><em>souveraineté conjoncturelle</em> · <em>parrhèsia inversée</em> · <em>capture grammaticale</em></div>
         </div>
       </aside>
     </div>
