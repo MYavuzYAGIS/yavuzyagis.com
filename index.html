@@ -29,16 +29,17 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Spectral:ital,wght@0,300;0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<!-- Three.js and Framer Motion are loaded as lightweight ESM modules at the end of the page. -->
 <script>document.documentElement.classList.add('js');</script>
 <style>
   :root{
-    --bg:#F7F4EC; --bg-2:#FCFAF4; --panel:#FFFFFF; --panel-2:#FBF8F1;
+    --bg:#F7F4EC; --bg-2:#FCFAF4; --panel:#F1EDE2; --panel-2:#F7F2E8;
     --text:#191C24; --text-2:#3A4150; --muted:#6A7382;
-    --line:#E7E0D0; --line-2:#D8D0BC;
+    --line:#DED6C6; --line-2:#CAC0AD;
     --blue:#274A79; --blue-2:#325C93; --blue-soft:rgba(39,74,121,.09);
     --red:#A5384A; --red-soft:rgba(165,56,74,.10);
     --ivory:#F7F4EC;
-    --shadow:0 1px 2px rgba(25,28,36,.04),0 8px 30px rgba(25,28,36,.06);
+    --shadow:0 1px 2px rgba(25,28,36,.025),0 8px 30px rgba(25,28,36,.045);
     --grain:.035;
   }
   html[data-theme="dark"]{
@@ -95,7 +96,9 @@
   html[data-theme="dark"] .langtog button.on{color:#0E131E;}
 
   /* hero */
-  .hero{position:relative;z-index:2;padding:70px 0 60px;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;}
+  .hero{position:relative;isolation:isolate;z-index:2;padding:70px 0 60px;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;}
+  .hero::before{content:"";position:absolute;inset:12% 0 2%;z-index:-1;pointer-events:none;opacity:.7;background:radial-gradient(ellipse at 78% 44%,var(--blue-soft),transparent 46%),linear-gradient(105deg,transparent 0 48%,var(--blue-soft) 48.08% 48.18%,transparent 48.28%);transform:translateY(var(--hero-shift,0));transition:transform .15s linear;will-change:transform;}
+  .h-text{position:relative;z-index:2;will-change:transform;}
   .h-eyebrow{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--blue);margin-bottom:22px;display:flex;align-items:center;gap:10px;}
   .h-eyebrow::before{content:"";width:30px;height:1.5px;background:var(--blue);}
   h1{font-family:"EB Garamond",serif;font-weight:500;font-size:clamp(44px,7vw,76px);line-height:1.0;letter-spacing:-.01em;margin:0 0 20px;}
@@ -110,10 +113,12 @@
   .btn.ghost:hover{border-color:var(--blue);color:var(--blue);transform:translateY(-2px);}
 
   /* pendulum */
-  .pend-wrap{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:340px;}
-  .glow{position:absolute;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,var(--blue-soft),transparent 65%);filter:blur(10px);animation:breathe 7s ease-in-out infinite;}
+  .pend-wrap{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:340px;}
+  .pend-scene{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;width:100%;min-height:290px;will-change:transform;}
+  #authority-field{position:absolute;z-index:0;inset:-24px -16px;width:calc(100% + 32px);height:calc(100% + 48px);pointer-events:none;opacity:.82;transition:transform .16s ease-out;}
+  .glow{position:absolute;z-index:0;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,var(--blue-soft),transparent 65%);filter:blur(10px);animation:breathe 7s ease-in-out infinite;}
   @keyframes breathe{50%{transform:scale(1.12);opacity:.7;}}
-  svg.pendulum{position:relative;width:100%;max-width:400px;height:auto;overflow:visible;}
+  svg.pendulum{position:relative;z-index:1;width:100%;max-width:400px;height:auto;overflow:visible;}
   .ref{stroke:var(--line-2);stroke-width:1.2;stroke-dasharray:2 5;opacity:.7;}
   .arc{fill:none;stroke:var(--line-2);stroke-width:1.4;stroke-dasharray:2 6;stroke-linecap:round;}
   .rodline{stroke:var(--blue);stroke-width:2;stroke-linecap:round;}
@@ -127,7 +132,7 @@
   .zlabel{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.06em;fill:var(--muted);}
   .zlabel.l{fill:var(--blue);}
   .zlabel.r{fill:var(--red);}
-  .pend-cap{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.04em;color:var(--muted);text-align:center;margin-top:8px;line-height:1.5;}
+  .pend-cap{position:relative;z-index:1;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.04em;color:var(--muted);text-align:center;margin-top:8px;line-height:1.5;}
   .pend-cap b{color:var(--text);font-weight:500;}
 
   /* two-dimension gap figure */
@@ -251,6 +256,8 @@
     nav.links{gap:16px;font-size:12px;}
     .hero{grid-template-columns:1fr;gap:10px;padding-top:44px;}
     .pend-wrap{order:-1;min-height:260px;margin-bottom:8px;}
+    .pend-scene{min-height:230px;}
+    #authority-field{inset:-16px -10px;width:calc(100% + 20px);height:calc(100% + 32px);opacity:.68;}
     svg.pendulum{max-width:300px;}
     .about-grid{grid-template-columns:1fr;gap:28px;}
     .facts-card{position:static;}
@@ -293,6 +300,7 @@
     *{transition:none!important;scroll-behavior:auto!important;}
     .rod{transform:rotate(-16deg);transform-box:view-box;transform-origin:200px 54px;}
     .glow{animation:none;}
+    #authority-field{display:none;}
     html.js .reveal,.reveal{opacity:1;transform:none;}
   }
 </style>
@@ -338,8 +346,10 @@
       </div>
     </div>
     <div class="pend-wrap reveal" style="--d:.34s">
-      <div class="glow" aria-hidden="true"></div>
-      <svg class="pendulum" viewBox="0 0 400 232" role="img" aria-label="A pendulum swinging: the angle of divergence between auctoritas and potestas.">
+      <div class="pend-scene">
+        <canvas id="authority-field" aria-hidden="true"></canvas>
+        <div class="glow" aria-hidden="true"></div>
+        <svg class="pendulum" viewBox="0 0 400 232" role="img" aria-label="A pendulum swinging: the angle of divergence between auctoritas and potestas.">
         <!-- alignment reference + swing arc -->
         <line class="ref" x1="200" y1="54" x2="200" y2="200"/>
         <path class="arc" d="M 127 180 A 146 146 0 0 1 273 180"/>
@@ -354,9 +364,10 @@
           <circle class="bob" cx="200" cy="200" r="10"/>
         </g>
         <circle class="pivot" cx="200" cy="54" r="4.5"/>
-      </svg>
-      <div class="pend-cap" data-en><b>auctoritas</b> and <b>potestas</b> drift independently.<br>the angle of divergence activates the repertoire.</div>
-      <div class="pend-cap" data-fr><b>auctoritas</b> et <b>potestas</b> divergent librement.<br>l'angle d'écart active le répertoire.</div>
+        </svg>
+        <div class="pend-cap" data-en><b>auctoritas</b> and <b>potestas</b> drift independently.<br>the angle of divergence activates the repertoire.</div>
+        <div class="pend-cap" data-fr><b>auctoritas</b> et <b>potestas</b> divergent librement.<br>l'angle d'écart active le répertoire.</div>
+      </div>
     </div>
   </section>
 
@@ -617,6 +628,75 @@
 
 </div>
 
+<script type="module">
+  import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.181.0/build/three.module.js';
+  import { animate as motionAnimate, inView } from 'https://cdn.jsdelivr.net/npm/motion@12.23.24/+esm';
+
+  const reduce=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  document.documentElement.dataset.motion=reduce?'reduced':'ready';
+
+  // The field is a map of drifting authority/capacity points: rich enough to invite attention,
+  // restrained enough to leave the scholarship itself in front.
+  const canvas=document.getElementById('authority-field');
+  if(canvas && !reduce){
+    try{
+      const host=canvas.parentElement;
+      const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'low-power'});
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
+      const scene=new THREE.Scene();
+      const camera=new THREE.PerspectiveCamera(42,1,.1,100);camera.position.z=7;
+      const count=124,positions=new Float32Array(count*3),colors=new Float32Array(count*3);
+      const blue=new THREE.Color('#325C93'),red=new THREE.Color('#A5384A');
+      for(let i=0;i<count;i++){
+        const radius=1.05+Math.pow(Math.random(),.62)*2.3,angle=Math.random()*Math.PI*2;
+        positions[i*3]=Math.cos(angle)*radius;
+        positions[i*3+1]=Math.sin(angle)*radius*.64;
+        positions[i*3+2]=(Math.random()-.5)*1.5;
+        const c=i%6===0?red:blue;colors.set([c.r,c.g,c.b],i*3);
+      }
+      const dotsGeometry=new THREE.BufferGeometry();
+      dotsGeometry.setAttribute('position',new THREE.BufferAttribute(positions,3));
+      dotsGeometry.setAttribute('color',new THREE.BufferAttribute(colors,3));
+      const dots=new THREE.Points(dotsGeometry,new THREE.PointsMaterial({size:.048,vertexColors:true,transparent:true,opacity:.72,sizeAttenuation:true}));
+      scene.add(dots);
+      const strands=[];
+      for(let i=0;i<26;i++){
+        const a=i*3,b=(i*11+29)%count;
+        strands.push(positions[a*3],positions[a*3+1],positions[a*3+2],positions[b*3],positions[b*3+1],positions[b*3+2]);
+      }
+      const lines=new THREE.LineSegments(new THREE.BufferGeometry().setAttribute('position',new THREE.Float32BufferAttribute(strands,3)),new THREE.LineBasicMaterial({color:'#325C93',transparent:true,opacity:.15}));
+      scene.add(lines);
+      const resize=()=>{const r=host.getBoundingClientRect();if(!r.width||!r.height)return;renderer.setSize(r.width,r.height,false);camera.aspect=r.width/r.height;camera.updateProjectionMatrix();};
+      let pointerX=0,pointerY=0,running=true,frame=0;
+      const draw=()=>{if(!running)return;dots.rotation.z+=.00135;lines.rotation.z+=.00135;dots.rotation.y+=(pointerX*.1-dots.rotation.y)*.028;dots.rotation.x+=(pointerY*.08-dots.rotation.x)*.028;renderer.render(scene,camera);frame=requestAnimationFrame(draw);};
+      const move=e=>{const r=host.getBoundingClientRect();pointerX=((e.clientX-r.left)/r.width-.5)*2;pointerY=((e.clientY-r.top)/r.height-.5)*-2;};
+      resize();draw();window.addEventListener('resize',resize,{passive:true});host.addEventListener('pointermove',move,{passive:true});
+      document.addEventListener('visibilitychange',()=>{running=!document.hidden;if(running)draw();else cancelAnimationFrame(frame);});
+    }catch(error){canvas.remove();}
+  }
+
+  if(!reduce){
+    window.addEventListener('load',()=>{
+      motionAnimate('.h-cta .btn',{opacity:[0,1],y:[10,0]},{delay:.34,duration:.52,ease:'ease-out'});
+      inView('.gapfig',element=>motionAnimate(element,{opacity:[.55,1],y:[20,0]},{duration:.58,ease:'ease-out'}),{amount:.22});
+      document.querySelectorAll('.thread,.post').forEach(el=>{
+        el.addEventListener('pointerenter',()=>motionAnimate(el,{scale:1.012},{duration:.2,ease:'ease-out'}));
+        el.addEventListener('pointerleave',()=>motionAnimate(el,{scale:1},{duration:.28,ease:'ease-out'}));
+      });
+    });
+    const hero=document.querySelector('.hero'),textLayer=document.querySelector('.h-text'),sceneLayer=document.querySelector('.pend-scene');let pending=false;
+    const parallax=()=>{
+      pending=false;
+      const y=Math.min(window.scrollY,460);
+      // Four visibly different depths: background, copy, 3D field, and pendulum.
+      hero.style.setProperty('--hero-shift',`${y*.24}px`);
+      textLayer.style.transform=`translate3d(0,${y*.045}px,0)`;
+      sceneLayer.style.transform=`translate3d(0,${-y*.105}px,0)`;
+      canvas?.style.setProperty('transform',`translate3d(${Math.sin(y*.012)*12}px,${y*.16}px,0)`);
+    };
+    window.addEventListener('scroll',()=>{if(!pending){pending=true;requestAnimationFrame(parallax);}},{passive:true});parallax();
+  }
+</script>
 <script>
   // theme
   const sun='<path d="M12 3v2M12 19v2M5 5l1.5 1.5M17.5 17.5L19 19M3 12h2M19 12h2M5 19l1.5-1.5M17.5 6.5L19 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="12" r="3.6" stroke="currentColor" stroke-width="1.6"/>';
