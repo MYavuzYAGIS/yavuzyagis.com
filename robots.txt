@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://myavuzyagis.com/sitemap.xml
+Sitemap: https://yavuzyagis.dev/sitemap.xml

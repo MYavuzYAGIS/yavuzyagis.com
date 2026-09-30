@@ -9,27 +9,59 @@
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#F7F4EC" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0E131E" media="(prefers-color-scheme: dark)">
-<link rel="canonical" href="https://myavuzyagis.com/">
-<link rel="icon" href="./favicon.svg" type="image/svg+xml">
-<link rel="manifest" href="./site.webmanifest">
+<link rel="canonical" href="https://yavuzyagis.dev/">
+<link rel="alternate" hreflang="en" href="https://yavuzyagis.dev/">
+<link rel="alternate" hreflang="fr" href="https://yavuzyagis.dev/fr/">
+<link rel="alternate" hreflang="x-default" href="https://yavuzyagis.dev/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/site.webmanifest">
 <meta property="og:site_name" content="Mehmet Yavuz Yağış">
 <meta property="og:title" content="Mehmet Yavuz Yağış — Sovereignty as Gap Management">
 <meta property="og:description" content="Sovereignty as the management of the auctoritas–potestas gap, across state and insurgent orders.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="fr_FR">
-<meta property="og:url" content="https://myavuzyagis.com/">
-<meta property="og:image" content="https://myavuzyagis.com/og-image.png">
+<meta property="og:url" content="https://yavuzyagis.dev/">
+<meta property="og:image" content="https://yavuzyagis.dev/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The auctoritas / potestas plane: two independent axes, an alignment diagonal, and the gap between claimed authority and delivered capacity.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Mehmet Yavuz Yağış — Sovereignty as Gap Management">
 <meta name="twitter:description" content="Political scientist and humanitarian practitioner working on sovereignty, state authority, and insurgent governance.">
-<meta name="twitter:image" content="https://myavuzyagis.com/og-image.png">
+<meta name="twitter:image" content="https://yavuzyagis.dev/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Spectral:ital,wght@0,300;0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <!-- Three.js and Framer Motion are loaded as lightweight ESM modules at the end of the page. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Mehmet Yavuz Ya\u011f\u0131\u015f",
+  "givenName": "Mehmet Yavuz",
+  "familyName": "Ya\u011f\u0131\u015f",
+  "url": "https://yavuzyagis.dev/",
+  "image": "https://yavuzyagis.dev/og-image.png",
+  "jobTitle": "Doctoral researcher in political science and international relations",
+  "description": "Sovereignty as the management of the auctoritas\u2013potestas gap, across state and insurgent orders.",
+  "knowsLanguage": ["tr", "en", "ar", "fr"],
+  "affiliation": {"@type": "CollegeOrUniversity", "name": "Bo\u011fazi\u00e7i University", "url": "https://bogazici.edu.tr/"},
+  "alumniOf": [
+    {"@type": "CollegeOrUniversity", "name": "TOBB University of Economics and Technology"},
+    {"@type": "CollegeOrUniversity", "name": "Ko\u00e7 University"}
+  ],
+  "knowsAbout": ["Sovereignty", "Political sociology of the state", "Historical sociology of the political", "Insurgent governance", "Auctoritas and potestas"],
+  "identifier": {"@type": "PropertyValue", "propertyID": "ORCID", "value": "0009-0006-9529-2289"},
+  "sameAs": [
+    "https://orcid.org/0009-0006-9529-2289",
+    "https://yavuzyagis.hypotheses.org/",
+    "https://www.linkedin.com/in/myavuzyagis/",
+    "https://github.com/MYavuzYAGIS",
+    "https://medium.com/@mehmetyavuzyagis"
+  ]
+}
+</script>
 <script>document.documentElement.classList.add('js');</script>
 <style>
   :root{
@@ -223,6 +255,11 @@
   .post p{font-size:14px;color:var(--muted);margin:0;flex:1;}
   .post .rd{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--blue);margin-top:auto;}
   .post.soon{opacity:.72;}
+  .post .cl{flex:0 0 auto;font-size:13px;color:var(--text-2);border-top:1px solid var(--line);padding-top:10px;margin-top:2px;}
+  .post .cl b{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:500;margin-bottom:3px;}
+  .post .cl b[data-en],.post .cl b[data-fr]{display:none;}
+  html[lang="en"] .post .cl b[data-en],html:not([lang="fr"]) .post .cl b[data-en]{display:block;}
+  html[lang="fr"] .post .cl b[data-fr]{display:block;}
 
   /* contact */
   .contact-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;}
@@ -322,7 +359,7 @@
     <div class="ctrls">
       <span class="langtog" role="group" aria-label="Language">
         <button id="l-en" class="on" onclick="setLang('en')" aria-pressed="true">EN</button>
-        <button id="l-fr" onclick="setLang('fr')" aria-pressed="false">FR</button>
+        <button id="l-fr" onclick="location.href='/fr/'" aria-pressed="false">FR</button>
       </span>
       <button class="toggle" id="themeBtn" onclick="toggleTheme()" aria-label="Toggle theme">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" id="themeIcon"></svg>
@@ -338,11 +375,11 @@
     <div class="h-text">
       <div class="h-eyebrow reveal" style="--d:.05s"><span data-en>Doctoral researcher · Political sociology of the state</span><span data-fr>Doctorant · Sociologie politique de l'État</span></div>
       <h1 class="reveal" style="--d:.12s">Mehmet<br>Yavuz Yağış</h1>
-      <p class="h-lede reveal" data-en style="--d:.2s">I study sovereignty as the management of a gap — the distance between the authority to command (<em>auctoritas</em>) and the capacity to enforce (<em>potestas</em>) — and the repertoires rulers use to govern it.</p>
-      <p class="h-lede reveal" data-fr style="--d:.2s">J'étudie la souveraineté comme la gestion d'un écart — la distance entre l'autorité de commander (<em>auctoritas</em>) et la capacité de contraindre (<em>potestas</em>) — et les répertoires par lesquels les gouvernants l'administrent.</p>
+      <p class="h-lede reveal" data-en style="--d:.2s">I study sovereignty as the management of a gap — the distance between claimed authority (<em>auctoritas</em>) and the capacity actually delivered (<em>potestas</em>) — and the repertoires rulers use to govern it.</p>
+      <p class="h-lede reveal" data-fr style="--d:.2s">J'étudie la souveraineté comme la gestion d'un écart — la distance entre l'autorité revendiquée (<em>auctoritas</em>) et la capacité effectivement délivrée (<em>potestas</em>) — et les répertoires par lesquels les gouvernants l'administrent.</p>
       <div class="h-cta reveal" style="--d:.28s">
         <a class="btn primary" href="#research"><span data-en>Explore the research</span><span data-fr>Voir la recherche</span> →</a>
-        <a class="btn ghost" href="mailto:mehmetyavuzyagis@gmail.com?subject=CV%20request"><span data-en>Request CV</span><span data-fr>Demander le CV</span></a>
+        <a class="btn ghost" href="https://yavuzyagis.hypotheses.org" target="_blank" rel="noopener"><span data-en>Read the carnet</span><span data-fr>Lire le carnet</span></a>
       </div>
     </div>
     <div class="pend-wrap reveal" style="--d:.34s">
@@ -446,7 +483,7 @@
         <!-- origin: zero-inheritance -->
         <circle class="gf-origin" cx="110" cy="330" r="7"/>
         <text class="gf-tick" x="110" y="352" text-anchor="middle" data-en>zero-inheritance</text>
-        <text class="gf-tick" x="110" y="352" text-anchor="middle" data-fr>héritage nul</text>
+        <text class="gf-tick" x="110" y="352" text-anchor="middle" data-fr>héritage zéro</text>
 
         <!-- live elements -->
         <path class="gf-trail" id="gfTrail" d=""/>
@@ -501,7 +538,7 @@
 
       <div class="thread reveal">
         <div class="angle" data-en>Angle · the lower boundary</div><div class="angle" data-fr>Angle · la borne inférieure</div>
-        <h3 data-en>Zero-inheritance &amp; the synthesis</h3><h3 data-fr>Héritage nul &amp; la synthèse</h3>
+        <h3 data-en>Zero-inheritance &amp; the synthesis</h3><h3 data-fr>Héritage zéro &amp; la synthèse</h3>
         <p data-en>Where both dimensions collapse at once and actors must reassemble the grammar of rule from nothing. The theoretical study extracts the typology as a standalone intervention that later work can cite rather than rebuild.</p>
         <p data-fr>Là où les deux dimensions s'effondrent ensemble et où les acteurs doivent réassembler la grammaire du pouvoir à partir de rien. L'étude théorique dégage la typologie comme intervention autonome que les travaux ultérieurs pourront citer.</p>
         <span class="st synth" data-en>In progress</span><span class="st synth" data-fr>En cours</span>
@@ -552,7 +589,7 @@
       </div>
 
       <div class="witem reveal">
-        <div class="wleft"><span class="wkind" data-en>Book review</span><span class="wkind" data-fr>Recension</span><span class="wstat forth" data-en>Forthcoming</span><span class="wstat forth" data-fr>À paraître</span></div>
+        <div class="wleft"><span class="wkind" data-en>Book review</span><span class="wkind" data-fr>Recension</span><span class="wstat rev" data-en>Under review</span><span class="wstat rev" data-fr>En évaluation</span></div>
         <div>
           <div class="wttl">Jaan Islam, <em>The Premodern Origins of Jihadi-Salafism</em></div>
           <div class="wmeta" data-en>On the deep genealogy of Salafi-jihadist political thought.</div>
@@ -575,8 +612,8 @@
   <section class="blk" id="writing">
     <div class="s-eyebrow"><span class="n">04</span><span data-en>Writing</span><span data-fr>Écrits</span></div>
     <h2 data-en>Notes &amp; essays</h2><h2 data-fr>Notes &amp; essais</h2>
-    <p class="body" data-en>Shorter pieces on sovereignty, fieldwork, and method. Longer essays currently live on Medium; a research <em>carnet</em> on Hypothèses and public writing for French and English outlets are in preparation.</p>
-    <p class="body" data-fr>Textes courts sur la souveraineté, le terrain et la méthode. Les essais plus longs paraissent pour l'instant sur Medium ; un <em>carnet</em> de recherche sur Hypothèses et des textes pour des revues françaises et anglophones sont en préparation.</p>
+    <p class="body" data-en>Shorter pieces on sovereignty, fieldwork, and method. The research <em>carnet</em> on Hypothèses is running; longer essays currently live on Medium, and public writing for French and English outlets is in preparation.</p>
+    <p class="body" data-fr>Textes courts sur la souveraineté, le terrain et la méthode. Le <em>carnet</em> de recherche sur Hypothèses est en ligne ; les essais plus longs paraissent pour l'instant sur Medium, et des textes pour des revues françaises et anglophones sont en préparation.</p>
 
     <div class="posts">
       <a class="post" href="https://medium.com/@mehmetyavuzyagis" target="_blank" rel="noopener">
@@ -585,12 +622,13 @@
         <p data-en>Current long-form writing, soon to be mirrored here.</p><p data-fr>Écrits longs actuels, bientôt repris ici.</p>
         <span class="rd">medium.com/@mehmetyavuzyagis →</span>
       </a>
-      <div class="post soon">
+      <a class="post" href="https://yavuzyagis.hypotheses.org" target="_blank" rel="noopener">
         <span class="tagp">Hypothèses</span>
-        <h3 data-en>Research notebook</h3><h3 data-fr>Carnet de recherche</h3>
-        <p data-en>A French-facing research notebook on the auctoritas–potestas program.</p><p data-fr>Un carnet de recherche francophone sur le programme auctoritas–potestas.</p>
-        <span class="rd" data-en>in preparation</span><span class="rd" data-fr>en préparation</span>
-      </div>
+        <h3>Gouverner l'écart</h3>
+        <p data-en>French-facing research notebook on the auctoritas–potestas programme. Three series: vocabulary notes, book reviews, method notes. Roughly one post a month.</p><p data-fr>Carnet de recherche francophone sur le programme auctoritas–potestas. Trois séries : notes de vocabulaire, comptes rendus, chantiers de méthode. Environ un billet par mois.</p>
+        <p class="cl" id="carnet-latest" hidden></p>
+        <span class="rd">yavuzyagis.hypotheses.org →</span>
+      </a>
       <div class="post soon">
         <span class="tagp" data-en>Public writing</span><span class="tagp" data-fr>Écriture publique</span>
         <h3 data-en>Essays for wider readers</h3><h3 data-fr>Essais grand public</h3>
@@ -719,7 +757,8 @@
     document.getElementById('l-fr').setAttribute('aria-pressed',String(l==='fr'));
     try{localStorage.setItem('yy-lang',l);}catch(e){}
   }
-  (function(){let l='en';try{const s=localStorage.getItem('yy-lang');if(s)l=s;}catch(e){}setLang(l);})();
+  // language is decided by the URL: / is English, /fr/ is French.
+  setLang(document.documentElement.getAttribute('lang')||'en');
 
   // respect reduced motion for the SVG pendulum (SMIL ignores CSS)
   if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches){
@@ -793,6 +832,28 @@
       }),{threshold:.05}).observe(fig);
       frame(0.9);
     }else{ raf=requestAnimationFrame(loop); }
+  })();
+
+  // latest carnet post, pulled from the Hypotheses RSS feed at runtime.
+  // Fails silently: the card stays valid without it.
+  (function(){
+    var el=document.getElementById('carnet-latest'); if(!el||!window.fetch) return;
+    fetch('https://yavuzyagis.hypotheses.org/feed',{mode:'cors'})
+      .then(function(r){ if(!r.ok) throw 0; return r.text(); })
+      .then(function(txt){
+        var doc=new DOMParser().parseFromString(txt,'application/xml');
+        var item=doc.querySelector('item'); if(!item) return;
+        var t=item.querySelector('title'); if(!t||!t.textContent.trim()) return;
+        var when='', pd=item.querySelector('pubDate');
+        if(pd){ var d=new Date(pd.textContent);
+          if(!isNaN(d.getTime())) when=d.toLocaleDateString(document.documentElement.lang==='fr'?'fr-FR':'en-GB',{year:'numeric',month:'long'}); }
+        var en=document.createElement('b'); en.setAttribute('data-en','');  en.textContent='Latest post';
+        var fr=document.createElement('b'); fr.setAttribute('data-fr','');  fr.textContent='Dernier billet';
+        el.appendChild(en); el.appendChild(fr);
+        el.appendChild(document.createTextNode(t.textContent.trim()+(when?' · '+when:'')));
+        el.hidden=false;
+      })
+      .catch(function(){});
   })();
 
   // progress + active nav
