@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Mehmet Yavuz Yağış - Sovereignty as Gap Management">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Mehmet Yavuz Yağış · States of Sovereignty">
   <rect width="1200" height="630" fill="#F7F4EC"/>
   <rect x="64" y="64" width="1072" height="502" rx="18" fill="#FCFAF4" stroke="#D8D0BC" stroke-width="2"/>
   <circle cx="1024" cy="146" r="34" fill="#A5384A"/>
   <path d="M176 412V198h38l94 126 94-126h38v214h-42V271L308 393 218 271v141z" fill="#274A79"/>
   <line x1="536" y1="198" x2="536" y2="432" stroke="#D8D0BC" stroke-width="2"/>
   <text x="592" y="238" fill="#191C24" font-family="Georgia, 'Times New Roman', serif" font-size="64" font-weight="500">Mehmet Yavuz Yağış</text>
-  <text x="596" y="308" fill="#274A79" font-family="'Courier New', monospace" font-size="26" letter-spacing="2">SOVEREIGNTY AS GAP MANAGEMENT</text>
+  <text x="596" y="308" fill="#274A79" font-family="'Courier New', monospace" font-size="26" letter-spacing="2">STATES OF SOVEREIGNTY</text>
   <text x="596" y="374" fill="#3A4150" font-family="Georgia, 'Times New Roman', serif" font-size="34">Political science · state authority · insurgent governance</text>
   <text x="596" y="430" fill="#6A7382" font-family="'Courier New', monospace" font-size="22">auctoritas ↔ potestas</text>
 </svg>

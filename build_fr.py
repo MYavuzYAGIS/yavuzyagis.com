@@ -14,48 +14,53 @@ import sys
 SRC = "index.html"
 OUT = os.path.join("fr", "index.html")
 
-FR_TITLE = "Mehmet Yavuz Yağış — La souveraineté comme gestion de l'écart"
+FR_TITLE = "Mehmet Yavuz Yağış · États de souveraineté"
 FR_DESC = (
     "Mehmet Yavuz Yağış, politiste et praticien de l'humanitaire. "
-    "La souveraineté comme gestion de l'écart entre auctoritas et potestas."
+    "Une sociologie historique de la souveraineté : comment une autorité ultime "
+    "et durable se reproduit lorsque l'autorité reconnue et la capacité de "
+    "gouverner se dissocient."
 )
 FR_OG_DESC = (
-    "La souveraineté comme gestion de l'écart entre auctoritas et potestas, "
-    "des ordres étatiques aux ordres insurgés."
+    "Comment une autorité ultime et durable se reproduit lorsque l'autorité "
+    "reconnue (auctoritas) et la capacité de gouverner (potestas) se dissocient, "
+    "dans les États comme dans les mouvements armés."
 )
 FR_TW_DESC = (
     "Politiste et praticien de l'humanitaire. Souveraineté, autorité étatique "
     "et gouvernance insurgée."
 )
 FR_IMG_ALT = (
-    "Le plan auctoritas / potestas : deux axes indépendants, la diagonale "
-    "d'alignement, et l'écart entre l'autorité revendiquée et la capacité délivrée."
+    "Mehmet Yavuz Yağış · États de souveraineté · science politique, "
+    "autorité étatique, gouvernance insurgée"
 )
 
 # (old, new) applied in order; each must match exactly once.
 EDITS = [
     ('<html lang="en" data-theme="light">', '<html lang="fr" data-theme="light">'),
-    ('<title>Mehmet Yavuz Yağış — Sovereignty as Gap Management</title>',
+    ('<title>Mehmet Yavuz Yağış · States of Sovereignty</title>',
      '<title>%s</title>' % FR_TITLE),
-    ('<meta name="description" content="Mehmet Yavuz Yağış — political scientist and humanitarian practitioner. Sovereignty as the management of the auctoritas–potestas gap.">',
+    ('<meta name="description" content="Mehmet Yavuz Yağış, political scientist and humanitarian practitioner. A historical political sociology of sovereignty: how final and lasting authority is reproduced when recognised authority and governing capacity come apart.">',
      '<meta name="description" content="%s">' % FR_DESC),
     ('<link rel="canonical" href="https://yavuzyagis.dev/">',
      '<link rel="canonical" href="https://yavuzyagis.dev/fr/">'),
-    ('<meta property="og:title" content="Mehmet Yavuz Yağış — Sovereignty as Gap Management">',
+    ('<meta property="og:title" content="Mehmet Yavuz Yağış · States of Sovereignty">',
      '<meta property="og:title" content="%s">' % FR_TITLE),
-    ('<meta property="og:description" content="Sovereignty as the management of the auctoritas–potestas gap, across state and insurgent orders.">',
+    ('<meta property="og:description" content="How final and lasting authority is reproduced when recognised authority (auctoritas) and governing capacity (potestas) come apart, in states and armed movements.">',
      '<meta property="og:description" content="%s">' % FR_OG_DESC),
     ('<meta property="og:locale" content="en_US">\n<meta property="og:locale:alternate" content="fr_FR">',
      '<meta property="og:locale" content="fr_FR">\n<meta property="og:locale:alternate" content="en_US">'),
     ('<meta property="og:url" content="https://yavuzyagis.dev/">',
      '<meta property="og:url" content="https://yavuzyagis.dev/fr/">'),
-    ('<meta property="og:image:alt" content="The auctoritas / potestas plane: two independent axes, an alignment diagonal, and the gap between claimed authority and delivered capacity.">',
+    ('<meta property="og:image:alt" content="Mehmet Yavuz Yağış · States of Sovereignty · political science, state authority, insurgent governance">',
      '<meta property="og:image:alt" content="%s">' % FR_IMG_ALT),
-    ('<meta name="twitter:title" content="Mehmet Yavuz Yağış — Sovereignty as Gap Management">',
+    ('<meta name="twitter:title" content="Mehmet Yavuz Yağış · States of Sovereignty">',
      '<meta name="twitter:title" content="%s">' % FR_TITLE),
-    ('<meta name="twitter:description" content="Political scientist and humanitarian practitioner working on sovereignty, state authority, and insurgent governance.">',
+    ('<meta name="twitter:description" content="Political scientist and humanitarian practitioner working on sovereignty, state authority and insurgent governance.">',
      '<meta name="twitter:description" content="%s">' % FR_TW_DESC),
     ('"url": "https://yavuzyagis.dev/",', '"url": "https://yavuzyagis.dev/fr/",'),
+    ('"description": "How final and lasting authority is reproduced when recognised authority (auctoritas) and governing capacity (potestas) come apart, in states and armed movements.",',
+     '"description": "%s",' % FR_OG_DESC),
     # the language buttons: on /fr/ it is EN that navigates away
     ("""<button id="l-en" class="on" onclick="setLang('en')" aria-pressed="true">EN</button>""",
      """<button id="l-en" onclick="location.href='/'" aria-pressed="false">EN</button>"""),
