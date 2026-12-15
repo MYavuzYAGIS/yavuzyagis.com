@@ -180,20 +180,20 @@
 <main class="wrap">
   <div class="eyebrow">Curriculum vitae</div>
   <h1>Mehmet Yavuz Yağış</h1>
-  <p class="meta" data-en>Academic CV · updated December 2026 · PDF, 2 pages</p>
-  <p class="meta" data-fr>CV académique · mis à jour en décembre 2026 · PDF, 2 pages</p>
+  <p class="meta" data-en>Academic CV · updated December 2026 · PDF, 3 pages</p>
+  <p class="meta" data-fr>CV académique · mis à jour en décembre 2026 · PDF, 3 pages</p>
   <p class="meta" data-fr>Le CV est rédigé en anglais.</p>
 
   <div class="cta">
-    <a class="btn primary pdflink" href="/cv/yagis-cv.pdf?v=2026-12" download="Yagis-CV-December-2026.pdf"><span data-en>Download PDF</span><span data-fr>Télécharger le PDF</span> ↓</a>
-    <a class="btn ghost pdflink" href="/cv/yagis-cv.pdf?v=2026-12" target="_blank" rel="noopener"><span data-en>Open in a new tab</span><span data-fr>Ouvrir dans un nouvel onglet</span> ↗</a>
+    <a class="btn primary pdflink" href="/cv/yagis-cv.pdf?v=2026-12-15" download="Yagis-CV-December-2026.pdf"><span data-en>Download PDF</span><span data-fr>Télécharger le PDF</span> ↓</a>
+    <a class="btn ghost pdflink" href="/cv/yagis-cv.pdf?v=2026-12-15" target="_blank" rel="noopener"><span data-en>Open in a new tab</span><span data-fr>Ouvrir dans un nouvel onglet</span> ↗</a>
   </div>
 
   <div class="viewer" id="viewer" aria-live="polite">
     <p class="status" id="status"><span data-en>Loading the CV…</span><span data-fr>Chargement du CV…</span></p>
     <noscript>
-      <p class="status"><a href="/cv/yagis-cv.pdf?v=2026-12" download="Yagis-CV-December-2026.pdf">Download the CV (PDF)</a></p>
-      <object data="/cv/yagis-cv.pdf?v=2026-12" type="application/pdf" width="100%" height="1100"></object>
+      <p class="status"><a href="/cv/yagis-cv.pdf?v=2026-12-15" download="Yagis-CV-December-2026.pdf">Download the CV (PDF)</a></p>
+      <object data="/cv/yagis-cv.pdf?v=2026-12-15" type="application/pdf" width="100%" height="1100"></object>
     </noscript>
   </div>
 
@@ -206,7 +206,7 @@
 </main>
 
 <script>
-  const CV_VERSION='2026-12';
+  const CV_VERSION='2026-12-15';
   const CV_URL='/cv/yagis-cv.pdf?v='+CV_VERSION;
 
   // theme
@@ -236,7 +236,7 @@
 <script type="module">
   const viewer=document.getElementById('viewer');
   const status=document.getElementById('status');
-  const CV_URL='/cv/yagis-cv.pdf?v=2026-12';
+  const CV_URL='/cv/yagis-cv.pdf?v=2026-12-15';
 
   function fail(){
     status.innerHTML='<span data-en>The CV could not be displayed here.</span><span data-fr>Le CV ne peut pas s’afficher ici.</span> '+
