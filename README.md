@@ -1,56 +1,46 @@
 <div align="center">
 
-<img src="docs/readme/hero.webp" alt="The opening of the website" width="100%">
-
-<br><br>
+<img src="docs/readme/hero.webp" alt="The opening of the website: a ring of white blocks standing inside taller outlines, above the name Mehmet Yavuz Yağış" width="100%">
 
 # yavuzyagis.dev
 
-**Sovereignty when authority and capacity come apart.**
-
 The website of Mehmet Yavuz Yağış, political scientist and humanitarian practitioner.
-
-<img src="https://img.shields.io/badge/source-plain%20HTML-274B7A?style=flat-square&labelColor=1B1F2A" alt="Plain HTML">
-<img src="https://img.shields.io/badge/languages-EN%20%C2%B7%20FR-A3263B?style=flat-square&labelColor=1B1F2A" alt="English and French">
-<img src="https://img.shields.io/badge/host-GitHub%20Pages-274B7A?style=flat-square&labelColor=1B1F2A" alt="Hosted on GitHub Pages">
 
 [English](https://yavuzyagis.dev/) · [Français](https://yavuzyagis.dev/fr/) · [CV](https://yavuzyagis.dev/cv/)
 
 </div>
 
-<br>
+## Changing something
 
-## Change something
+| To change | Do this |
+| :-- | :-- |
+| The CV | Replace `cv/yagis-cv.pdf`. The page reads the date and page count from the file. |
+| The list of posts | Nothing. It comes from the [blog](https://yavuzyagis.hypotheses.org) each time the page opens. |
+| The colours | Edit the two lists at the top of `assets/site.css`: blue and burgundy. The ring uses them too. |
+| The English text | Edit `index.html`. |
+| The French text | Edit `fr/index.html`. |
 
-The site's text is in `index.html`. Every text is in it twice, marked `data-en` and `data-fr`.
+There is nothing to build. Push to `main` and GitHub Pages publishes it.
 
-```bash
-python3 build_fr.py
-```
-
-This writes `fr/index.html`, the same page with French as its first language and an address of its own. Never edit that file by hand.
-
-To change the CV, replace `cv/yagis-cv.pdf`. Then update the version and dates as the comment at the top of `cv/index.html` says.
-
-To look at the result:
+To look at it first, run this and open `http://localhost:8000`:
 
 ```bash
 python3 -m http.server 8000
 ```
 
-Then open `http://localhost:8000`.
+## How it works
 
-## What is here
+The ring is the argument of the research. The outline of each slab is *auctoritas*, the recognised right to rule. The solid block is *potestas*, the capacity to carry decisions out. The bright line is the gap between them.
+
+Each section of the page names a state of the ring in `data-state`. The states are listed at the top of `assets/scene.js`.
 
 | File | What it is |
 | :-- | :-- |
-| `index.html` | The site: text, style and script |
-| `build_fr.py` | Makes the French page |
-| `cv/` | The CV as a PDF and the page that shows it |
-| `404.html` | The page for lost visitors |
-| `CNAME` | The address GitHub Pages answers to |
-| `og-image.svg`, `og-image.png` | Preview card |
-| `keybase.txt` | Proof of ownership for Keybase |
-| `robots.txt`, `sitemap.xml`, `site.webmanifest` | For search engines and phones |
+| `index.html`, `fr/index.html` | The page, once in each language |
+| `assets/scene.js` | The ring, drawn with Three.js |
+| `assets/site.js` | Scrolling and movement (Motion, from the makers of Framer Motion), and the blog list |
+| `assets/site.css` | The look of every page |
+| `assets/model.webp` | A still of the ring, for browsers that cannot draw it |
+| `cv/`, `404.html` | The CV and the page for lost visitors, both languages in one file |
 
-The latest post from the [research blog](https://yavuzyagis.hypotheses.org) is loaded when the page opens. If the blog does not answer, the line stays hidden.
+Three.js and Motion load from jsDelivr at fixed versions, so they do not change on their own. People who ask their device for less movement get the same page without the animation.

@@ -1,237 +1,37 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>404 · Mehmet Yavuz Yağış</title>
-<meta name="description" content="This page could not be found.">
-<meta name="robots" content="noindex, follow">
-<meta name="theme-color" content="#F7F4EC" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0E131E" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="./favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Spectral:ital,wght@0,300;0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<script>document.documentElement.classList.add('js');</script>
-<style>
-  :root{
-    --bg:#F7F4EC; --panel:#FFFFFF;
-    --text:#191C24; --text-2:#3A4150; --muted:#6A7382;
-    --line:#E7E0D0; --line-2:#D8D0BC;
-    --blue:#274A79; --blue-2:#325C93; --blue-soft:rgba(39,74,121,.09);
-    --red:#A5384A; --red-soft:rgba(165,56,74,.10);
-    --shadow:0 1px 2px rgba(25,28,36,.04),0 8px 30px rgba(25,28,36,.06);
-    --grain:.035;
-  }
-  html[data-theme="dark"]{
-    --bg:#0E131E; --panel:#161D2C;
-    --text:#EBE7DB; --text-2:#C4C8D2; --muted:#8B94A5;
-    --line:#232C3D; --line-2:#2E3849;
-    --blue:#7FA3D6; --blue-2:#93B3E0; --blue-soft:rgba(127,163,214,.12);
-    --red:#DC8894; --red-soft:rgba(220,136,148,.12);
-    --shadow:0 1px 2px rgba(0,0,0,.3),0 12px 40px rgba(0,0,0,.35);
-    --grain:.05;
-  }
-  *{box-sizing:border-box;}
-  html{color-scheme:light dark;}
-  body{
-    margin:0;min-height:100vh;background:var(--bg);color:var(--text);
-    font-family:"Spectral",Georgia,serif;font-weight:400;line-height:1.62;font-size:18px;
-    -webkit-font-smoothing:antialiased;transition:background .5s ease,color .5s ease;
-    display:flex;flex-direction:column;overflow-x:hidden;
-  }
-  a{color:inherit;text-decoration:none;}
-  :where(a,button):focus-visible{outline:2px solid var(--red);outline-offset:4px;border-radius:6px;}
-  .grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:var(--grain);mix-blend-mode:multiply;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
-  html[data-theme="dark"] .grain{mix-blend-mode:overlay;}
-
-  header.bar{position:relative;z-index:5;border-bottom:1px solid var(--line);}
-  .bar-in{max-width:1080px;margin:0 auto;padding:15px 32px;display:flex;align-items:center;justify-content:space-between;gap:18px;}
-  .brand{font-family:"EB Garamond",serif;font-weight:600;font-size:20px;display:flex;align-items:center;gap:9px;}
-  .brand .dot{width:8px;height:8px;border-radius:50%;background:var(--red);display:inline-block;box-shadow:0 0 0 3px var(--red-soft);}
-  .ctrls{display:flex;align-items:center;gap:10px;}
-  .toggle,.langtog button{font-family:"IBM Plex Mono",monospace;font-size:12px;background:transparent;border:1px solid var(--line-2);color:var(--muted);border-radius:6px;cursor:pointer;transition:all .2s;}
-  .toggle{width:36px;height:32px;display:inline-flex;align-items:center;justify-content:center;padding:0;}
-  .toggle:hover{border-color:var(--blue);color:var(--blue);}
-  .langtog{display:inline-flex;border:1px solid var(--line-2);border-radius:6px;overflow:hidden;}
-  .langtog button{border:none;border-radius:0;padding:6px 9px;}
-  .langtog button.on{background:var(--blue);color:#fff;}
-  html[data-theme="dark"] .langtog button.on{color:#0E131E;}
-
-  main{position:relative;z-index:2;flex:1;display:grid;place-items:center;padding:56px 32px 40px;}
-  .inner{max-width:1000px;width:100%;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;}
-
-  .code{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin-bottom:20px;display:flex;align-items:center;gap:10px;}
-  .code::before{content:"";width:28px;height:1.5px;background:var(--red);}
-  h1{font-family:"EB Garamond",serif;font-weight:500;font-size:clamp(56px,11vw,104px);line-height:.92;letter-spacing:-.02em;margin:0 0 14px;}
-  h1 .sub{display:block;font-size:clamp(24px,4vw,38px);line-height:1.1;margin-top:12px;color:var(--text);}
-  h1 .sub em{font-style:italic;color:var(--blue);}
-  p.lede{font-size:19px;line-height:1.55;color:var(--text-2);max-width:46ch;margin:0 0 12px;}
-  p.gloss{font-family:"IBM Plex Mono",monospace;font-size:12px;line-height:1.6;color:var(--muted);letter-spacing:.02em;border-left:2px solid var(--line-2);padding-left:13px;max-width:52ch;margin:0 0 30px;}
-  .actions{display:flex;gap:12px;flex-wrap:wrap;}
-  .btn{font-family:"IBM Plex Mono",monospace;font-size:13px;padding:12px 20px;border-radius:8px;cursor:pointer;transition:all .2s ease;display:inline-flex;align-items:center;gap:8px;border:1px solid transparent;}
-  .btn.primary{background:var(--blue);color:#fff;}
-  html[data-theme="dark"] .btn.primary{color:#0E131E;}
-  .btn.primary:hover{transform:translateY(-2px);box-shadow:0 8px 22px var(--blue-soft);}
-  .btn.ghost{background:transparent;border-color:var(--line-2);color:var(--text);}
-  .btn.ghost:hover{border-color:var(--blue);color:var(--blue);transform:translateY(-2px);}
-
-  .art{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:320px;}
-  .glow{position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,var(--red-soft),transparent 65%);filter:blur(12px);}
-  svg.pend404{position:relative;width:100%;max-width:360px;height:auto;overflow:visible;}
-  .ref{stroke:var(--line-2);stroke-width:1.2;stroke-dasharray:2 5;opacity:.6;}
-  .arc{fill:none;stroke:var(--line-2);stroke-width:1.3;stroke-dasharray:2 6;stroke-linecap:round;opacity:.75;}
-  .rodline{stroke:var(--muted);stroke-width:2;stroke-linecap:round;}
-  .bob{fill:var(--muted);}
-  .bob-ring{fill:none;stroke:var(--muted);stroke-width:1.3;opacity:.3;}
-  .pivot{fill:var(--text);}
-  .zdot{fill:var(--line-2);}
-  .zlabel{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.06em;fill:var(--line-2);}
-  .art-cap{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--muted);text-align:center;margin-top:10px;line-height:1.55;letter-spacing:.03em;}
-  .art-cap b{color:var(--text);font-weight:500;}
-
-  .links-row{margin-top:34px;padding-top:22px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 26px;font-family:"IBM Plex Mono",monospace;font-size:12.5px;}
-  .links-row a{color:var(--muted);transition:color .2s;}
-  .links-row a:hover{color:var(--blue);}
-
-  footer{position:relative;z-index:2;border-top:1px solid var(--line);padding:22px 32px 36px;max-width:1080px;margin:0 auto;width:100%;font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:space-between;}
-  footer .dot{width:6px;height:6px;border-radius:50%;background:var(--red);display:inline-block;margin-right:7px;}
-
-  [data-fr]{display:none;}
-  html[lang="fr"] [data-en]{display:none;}
-  html[lang="fr"] [data-fr]{display:revert;}
-
-  @media (max-width:860px){
-    .inner{grid-template-columns:1fr;gap:22px;}
-    .art{order:-1;min-height:250px;}
-    svg.pend404{max-width:280px;}
-    main{padding:36px 22px 30px;}
-    .bar-in{padding:12px 22px;}
-    footer{padding:20px 22px 32px;}
-  }
-  @media (max-width:560px){
-    body{font-size:17px;}
-    h1{font-size:clamp(54px,20vw,76px);}
-    p.lede{font-size:17px;}
-    .actions{display:grid;grid-template-columns:1fr;gap:10px;}
-    .btn{justify-content:center;width:100%;}
-    .glow{width:230px;height:230px;}
-    svg.pend404{max-width:250px;}
-    footer{flex-direction:column;align-items:flex-start;}
-  }
-  @media (prefers-reduced-motion:reduce){
-    *{transition:none!important;}
-  }
-</style>
-</head>
-<body>
-<div class="grain" aria-hidden="true"></div>
-
-<header class="bar">
-  <div class="bar-in">
-    <a class="brand" href="/"><span class="dot"></span>M. Yavuz Yağış</a>
-    <div class="ctrls">
-      <span class="langtog" role="group" aria-label="Language">
-        <button id="l-en" class="on" onclick="setLang('en')" aria-pressed="true">EN</button>
-        <button id="l-fr" onclick="setLang('fr')" aria-pressed="false">FR</button>
-      </span>
-      <button class="toggle" id="themeBtn" onclick="toggleTheme()" aria-label="Toggle theme">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" id="themeIcon"></svg>
-      </button>
-    </div>
-  </div>
-</header>
-
-<main>
-  <div class="inner">
-    <div>
-      <div class="code"><span data-en>Error 404 · page not found</span><span data-fr>Erreur 404 · page introuvable</span></div>
-      <h1>404<span class="sub" data-en>The pendulum came <em>to rest</em>.</span><span class="sub" data-fr>Le pendule s'est <em>immobilisé</em>.</span></h1>
-
-      <p class="lede" data-en>This page does not exist, or it has moved. Nothing here to swing between.</p>
-      <p class="lede" data-fr>Cette page n'existe pas, ou elle a été déplacée. Plus rien ici entre quoi osciller.</p>
-
-      <p class="gloss" data-en><b>zero inheritance</b> · the limit of the framework: an order that claims to inherit nothing, and has to find a grammar of rule somewhere.</p>
-      <p class="gloss" data-fr><b>héritage zéro</b> · la limite du cadre : un ordre qui prétend ne rien hériter et doit pourtant trouver quelque part une grammaire du pouvoir.</p>
-
-      <div class="actions">
-        <a class="btn primary" href="/">← <span data-en>Back to the beginning</span><span data-fr>Retour au début</span></a>
-        <a class="btn ghost" href="/#research"><span data-en>Go to the research</span><span data-fr>Aller à la recherche</span></a>
-      </div>
-
-      <div class="links-row">
-        <a href="/#about" data-en>about</a><a href="/#about" data-fr>à propos</a>
-        <a href="/#work" data-en>work</a><a href="/#work" data-fr>travaux</a>
-        <a href="/#writing" data-en>writing</a><a href="/#writing" data-fr>écrits</a>
-        <a href="/cv/">cv</a>
-        <a href="/#contact">contact</a>
-        <a href="mailto:mehmetyavuzyagis@gmail.com" data-en>report a broken link</a><a href="mailto:mehmetyavuzyagis@gmail.com" data-fr>signaler un lien mort</a>
-      </div>
-    </div>
-
-    <div class="art">
-      <div class="glow" aria-hidden="true"></div>
-      <svg class="pend404" viewBox="0 0 400 244" role="img" aria-label="A pendulum that swings, damps, and comes to rest at the vertical.">
-        <line class="ref" x1="200" y1="54" x2="200" y2="200"/>
-        <path class="arc" d="M 127 180 A 146 146 0 0 1 273 180"/>
-
-        <circle class="zdot" cx="127" cy="180" r="4"/>
-        <circle class="zdot" cx="200" cy="200" r="3.5"/>
-        <circle class="zdot" cx="273" cy="180" r="4"/>
-        <text class="zlabel" x="120" y="203" text-anchor="middle">mimicry</text>
-        <text class="zlabel" x="200" y="230" text-anchor="middle">managed middle</text>
-        <text class="zlabel" x="280" y="203" text-anchor="middle">performance</text>
-
-        <!-- damped swing: amplitude decays to zero and freezes -->
-        <g class="rod">
-          <animateTransform attributeName="transform" attributeType="XML" type="rotate"
-            values="-28 200 54; 21 200 54; -15 200 54; 10 200 54; -6 200 54; 3 200 54; -1.4 200 54; 0 200 54"
-            keyTimes="0;0.16;0.32;0.47;0.61;0.74;0.87;1"
-            dur="7s" calcMode="spline"
-            keySplines="0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1"
-            repeatCount="1" fill="freeze"/>
-          <line class="rodline" x1="200" y1="54" x2="200" y2="200"/>
-          <circle class="bob-ring" cx="200" cy="200" r="16"/>
-          <circle class="bob" cx="200" cy="200" r="10"/>
-        </g>
-        <circle class="pivot" cx="200" cy="54" r="4.5"/>
-      </svg>
-      <div class="art-cap" data-en>no divergence · no repertoire</div>
-      <div class="art-cap" data-fr>aucun écart · aucun répertoire</div>
-    </div>
-  </div>
-</main>
-
-<footer>
-  <span><span class="dot"></span>© 2026 Mehmet Yavuz Yağış</span>
-  <span>Istanbul, TR</span>
-</footer>
-
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#14386B">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <script>
-  const sun='<path d="M12 3v2M12 19v2M5 5l1.5 1.5M17.5 17.5L19 19M3 12h2M19 12h2M5 19l1.5-1.5M17.5 6.5L19 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="12" r="3.6" stroke="currentColor" stroke-width="1.6"/>';
-  const moon='<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>';
-  function applyTheme(t){
-    document.documentElement.setAttribute('data-theme',t);
-    document.getElementById('themeIcon').innerHTML=(t==='dark')?sun:moon;
-  }
-  function toggleTheme(){const c=document.documentElement.getAttribute('data-theme');const n=(c==='dark')?'light':'dark';applyTheme(n);try{localStorage.setItem('yy-theme',n);}catch(e){}}
-  (function(){let t='light';try{const s=localStorage.getItem('yy-theme');if(s)t=s;else if(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';}catch(e){}applyTheme(t);})();
-
-  function setLang(l){
-    document.documentElement.lang=l;
-    document.getElementById('l-en').classList.toggle('on',l==='en');
-    document.getElementById('l-fr').classList.toggle('on',l==='fr');
-    document.getElementById('l-en').setAttribute('aria-pressed',String(l==='en'));
-    document.getElementById('l-fr').setAttribute('aria-pressed',String(l==='fr'));
-    try{localStorage.setItem('yy-lang',l);}catch(e){}
-  }
-  (function(){let l='en';try{const s=localStorage.getItem('yy-lang');if(s)l=s;}catch(e){}setLang(l);})();
-
-  // reduced motion: freeze the pendulum upright immediately
-  if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches){
-    document.querySelectorAll('svg.pend404 animateTransform').forEach(a=>a.remove());
-  }
+  document.documentElement.classList.add('js');
+  try{document.documentElement.dataset.theme=localStorage.getItem('yy-colours')||'blue'}catch(e){};
+  if(location.pathname.startsWith('/fr'))document.documentElement.lang='fr';
 </script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Antonio:wght@600&family=Spectral:ital,wght@0,400;0,500;1,400&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="module" src="/assets/site.js"></script>
+</head>
+<body class="both">
+<canvas id="model" aria-hidden="true"></canvas>
+<main>
+  <section class="end" data-state="zero">
+    <div lang="en">
+      <h1>Nothing here</h1>
+      <p>This page has moved, or never existed.</p>
+      <p class="links"><a href="/">Back to the start</a><a href="/#writing">Writing</a><a href="/cv/">CV</a></p>
+    </div>
+    <div lang="fr">
+      <h1>Rien ici</h1>
+      <p>Cette page a été déplacée, ou n’a jamais existé.</p>
+      <p class="links"><a href="/fr/">Retour au début</a><a href="/fr/#writing">Écrits</a><a href="/cv/?lang=fr">CV</a></p>
+    </div>
+  </section>
+</main>
 </body>
 </html>
